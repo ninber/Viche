@@ -1,0 +1,129 @@
+# Quickstart: Validate the Viche Civic Platform Scaffold
+
+**Scope**: This guide validates the documentation scaffold only. There is no
+application to run yet.
+
+## Prerequisites
+
+- Read `.specify/memory/constitution.md`
+- Read `specs/001-viche-civic-platform/spec.md`
+- Read `specs/001-viche-civic-platform/plan.md`
+- Read `specs/001-viche-civic-platform/data-model.md`
+- Read files under `specs/001-viche-civic-platform/contracts/`
+- Read `README.md`, `stack.md`, `services/api/pyproject.toml`,
+  `apps/web/package.json`, and `packages/schemas/package.json`
+
+## Validation Scenario 1: Public Proposal to Panel Candidate
+
+1. Start with User Story 1 in `spec.md`.
+2. Trace a submitted proposal through `Proposal`, `Proposal Relation`, and
+   `Issue` in `data-model.md`.
+3. Confirm `interaction-contracts.md` defines submitter and operator handling.
+4. Confirm edge cases cover duplicates, incompatible alternatives, moderation,
+   and appeals.
+
+**Expected outcome**: A reviewer can explain how public signals become organized
+proposal graph entries without implementation details.
+
+## Validation Scenario 2: Verified Member to Mandate Holder
+
+1. Start with User Stories 2 and 3 in `spec.md`.
+2. Trace `Member`, `Identity Assertion`, `Eligibility Snapshot`,
+   `Sortition Draw`, `Panel`, and `Mandate` in `data-model.md`.
+3. Confirm `trust-contracts.md` identifies proof obligations for pool freeze,
+   draw, invitation, acceptance, replacement, and mandate changes.
+4. Confirm `lifecycle-contracts.md` defines mandate and panel states.
+
+**Expected outcome**: A reviewer can explain how a member becomes a mandate
+holder through a verifiable and privacy-preserving process.
+
+## Validation Scenario 3: Resolution to Official Follow-Up
+
+1. Start with User Story 4 in `spec.md`.
+2. Trace `Deliberation Session`, `Evidence Artifact`, `Resolution`, and
+   `Official Correspondence` in `data-model.md`.
+3. Confirm `lifecycle-contracts.md` defines resolution and correspondence
+   states.
+4. Confirm `trust-contracts.md` defines resolution and correspondence proof
+   contracts.
+
+**Expected outcome**: A reviewer can explain how deliberation produces a public
+recommendation and trackable institutional response.
+
+## Validation Scenario 4: Public Audit Without Personal Exposure
+
+1. Start with User Story 5 in `spec.md`.
+2. Trace `Audit Event` and `Transparency Checkpoint` in `data-model.md`.
+3. Confirm public proof contracts exclude raw PII and identity-provider payloads.
+4. Check the constitution privacy and trust gates.
+
+**Expected outcome**: A reviewer can explain how an independent observer verifies
+procedure integrity without seeing private identities.
+
+## Validation Scenario 5: Safety and Mandate Conduct
+
+1. Start with User Story 6 and FR-014, FR-022 in `spec.md`.
+2. Trace `Incident`, `Mandate`, and moderation state in `data-model.md`.
+3. Confirm the incident lifecycle includes report, triage, decision, appeal or
+   remediation, and closure.
+4. Confirm public-safe rationale is required without exposing confidential facts.
+
+**Expected outcome**: A reviewer can explain how abuse, conflicts, and mandate
+violations are handled without turning Viche into a coercive platform.
+
+## Validation Scenario 6: External Signature to Internal Attestation
+
+1. Start with User Story 7 and FR-026 through FR-034 in `spec.md`.
+2. Trace `Signed Document`, `Signature Validation Report`,
+   `Signature Policy Module`, and `Internal Signature Attestation` in
+   `data-model.md`.
+3. Confirm `contracts/signature-contracts.md` separates external validation,
+   country policy modules, internal attestation creation, and public verification
+   summary.
+4. Confirm `contracts/trust-contracts.md` distinguishes external legal signature
+   status from internal Viche attestation status.
+5. Confirm Ukraine-specific or other country-specific rules can be added as
+   modules without changing civic-core lifecycles.
+
+**Expected outcome**: A reviewer can explain how a validated external signature
+becomes source evidence for an internal Viche attestation without replacing the
+original legal signature.
+
+## Readiness Checklist
+
+- [ ] Constitution has no placeholder tokens.
+- [ ] Spec has no `[NEEDS CLARIFICATION]` markers.
+- [ ] Requirements checklist passes.
+- [ ] Plan states that implementation is deferred.
+- [ ] Data model covers every key entity from the spec.
+- [ ] Contracts cover interactions, trust artifacts, and lifecycle states.
+- [ ] Signature compatibility contracts cover DSS validation, policy modules,
+  and internal attestations.
+- [ ] No source code, source tree, migrations, or executable test files have
+  been generated.
+
+## Next Valid Spec Kit Step
+
+Use clarification only if stakeholders want to change major scope boundaries,
+such as:
+
+- local-only pilot versus regional/national pilot first;
+- named versus pseudonymous panel service defaults;
+- required identity providers for the first jurisdiction;
+- whether to generate implementation tasks.
+
+Do not proceed to implementation until the scaffold is reviewed and task
+generation is explicitly requested.
+
+## Repository Merge Validation
+
+1. Confirm `.specify/`, `.agents/skills/`, and `specs/` exist in the GitHub
+   checkout.
+2. Confirm existing app skeleton paths remain present: `services/api`,
+   `apps/web`, `packages/schemas`, `packages/policy`, `packages/verifier`,
+   `infra`, and `docs`.
+3. Confirm `plan.md` source structure matches the repository tree.
+4. Confirm `tasks.md` does not ask for a parallel source tree.
+
+**Expected outcome**: Spec Kit planning and the existing monorepo implementation
+shape are aligned.

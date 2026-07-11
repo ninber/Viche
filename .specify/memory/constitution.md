@@ -1,0 +1,136 @@
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles: template placeholders -> Viche governance principles
+Added sections: Operating Constraints; Spec-Driven Workflow and Quality Gates
+Removed sections: none
+Templates requiring updates: checked .specify/templates/spec-template.md, plan-template.md, tasks-template.md
+Follow-up TODOs: none
+-->
+
+# Viche Constitution
+
+## Core Principles
+
+### I. Lawful Civic Advisory Scope
+Viche MUST operate as a lawful civic deliberation and recommendation system, not
+as an election system, political party, campaign tool, investigative body, police
+authority, court, or shadow state. Product requirements MUST keep the platform
+inside civic association, public petition, correspondence, deliberation,
+recommendation, and accountability workflows.
+
+Any feature that enables candidate promotion, electoral endorsement, coercion,
+doxxing, unlawful investigation, private pressure, or personal persecution is
+out of scope. Criticism MUST target institutions, offices, policies, procedures,
+and public responsibilities rather than personal revenge.
+
+### II. Verifiable Trust Before Convenience
+All authoritative civic actions MUST be reproducible or auditable. Sortition,
+mandate acceptance, resolutions, formal correspondence, tally artifacts,
+publication events, and follow-up status changes MUST produce signed,
+append-only, tamper-evident records or proof bundles.
+
+The platform MUST prefer transparent procedure, published policy hashes,
+replayable draw transcripts, immutable audit records, and independent public
+verification over opaque operator trust. Blockchains are optional notarization
+tools only; they are not a substitute for a well-designed audit and transparency
+log.
+
+### III. Privacy-Preserving Progressive Identity
+Identity assurance MUST be proportional to civic risk. Low-risk observation may
+remain anonymous or low-friction; membership, proposal submission, panel service,
+mandate confirmation, voting inside panels, and formal signing MUST step up to
+stronger identity or signature assurance as required by the action.
+
+The system MUST separate eligibility proof from public identity disclosure.
+Personal data MUST be minimized, isolated from public discourse data, protected
+by least-privilege access, and excluded from public logs except where explicit
+lawful disclosure is required. Public verifiability MUST NOT require exposing
+the legal identities of ordinary participants.
+
+### IV. Rotating Deliberative Mandates
+Mandates are temporary public responsibilities, not power over people. Viche MUST
+use time-limited, rotating, conflict-aware participation for deliberative panels.
+Mandate holders MUST disclose conflicts, respect cooldown rules, distinguish
+private opinion from adopted Viche outputs, and rotate out when their term ends.
+
+The platform MUST support mass participation for signals and agenda discovery,
+while reserving deliberative authority for properly selected, briefed, and
+accountable panels. Raw popularity signals MUST NOT be treated as considered
+public judgment.
+
+### V. Evidence, Multilingual Access, and Human Accountability
+Viche MUST distinguish facts, official claims, expert opinions, testimony,
+assumptions, rumors, and emotions. Deliberation outputs MUST preserve consensus
+summaries and disagreement maps where material disagreement exists.
+
+Ukrainian is the authoritative language for official recommendations,
+resolutions, and correspondence. Multilingual access MUST be provided through
+versioned translation layers that identify whether a translation is informative,
+machine-assisted, human-verified, or officially certified.
+
+AI and automation MAY assist with search, clustering, summarization,
+translation, moderation queues, and drafting support, but MUST NOT be the source
+of truth for identity, eligibility, sortition, tallying, mandate authority, or
+official Viche will. Human review, provenance, and reversibility are mandatory
+for AI-assisted civic outputs.
+
+## Operating Constraints
+
+Viche MUST be API-first and protocol-first. User interfaces, messenger bots,
+mobile apps, public portals, and operator consoles are clients of the same
+authoritative civic workflows; none of them may become a separate source of
+truth.
+
+Authoritative process data MUST be separated from public discourse data. Signed
+resolutions, mandates, correspondence, eligible-pool snapshots, audit events,
+and proof bundles have stricter integrity, retention, and access-control
+requirements than comments, reactions, public summaries, or search indexes.
+
+Every feature that touches membership, identity, sortition, mandates,
+resolutions, official correspondence, public auditability, or safety MUST define
+its abuse cases, privacy posture, audit artifacts, and operator accountability
+before implementation tasks are created.
+
+## Spec-Driven Workflow and Quality Gates
+
+Specifications MUST describe user value, civic process behavior, functional
+requirements, edge cases, key entities, and measurable outcomes before technical
+planning begins. Implementation details MUST NOT leak into feature
+specifications except as explicit external constraints already established by
+project source documents.
+
+Implementation plans MUST pass these gates before tasks are generated:
+
+- Legal-scope gate: the feature remains civic, advisory, and non-electoral.
+- Trust gate: authoritative actions define audit records and verification paths.
+- Privacy gate: personal data exposure is minimized and justified.
+- Deliberation gate: mass signals, panel judgment, and official follow-up remain
+  distinct.
+- Mandate gate: rotation, conflicts, accountability, and exit rules are covered.
+- Language gate: Ukrainian authoritative records and translation status are
+  represented.
+- AI gate: AI assistance is bounded, provenance-aware, and reversible.
+
+Tasks MUST preserve independent user-story delivery, include requirement
+traceability, and place trust, privacy, and abuse-prevention work before feature
+polish. If a plan violates a constitutional gate, the violation MUST be recorded
+with a simpler alternative and an explicit reason.
+
+## Governance
+
+This constitution supersedes conflicting product, architecture, and task-level
+preferences. Amendments require a documented rationale, impact analysis across
+active specs/templates, and a semantic version update.
+
+Versioning rules:
+
+- MAJOR: removal or redefinition of a core principle or governance authority.
+- MINOR: addition of a principle, operating constraint, or mandatory gate.
+- PATCH: clarifications that do not change required behavior.
+
+Every new feature spec and implementation plan MUST include a constitution check.
+Reviewers MUST block work that violates the constitution unless the plan records
+an approved exception, a mitigation, and a follow-up governance decision.
+
+**Version**: 1.0.0 | **Ratified**: 2026-07-11 | **Last Amended**: 2026-07-11

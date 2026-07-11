@@ -1,0 +1,395 @@
+# Tasks: Viche Civic Platform Foundation
+
+**Input**: Design documents from `/specs/001-viche-civic-platform/` and the
+existing `ninber/Viche` monorepo skeleton.
+
+**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md),
+[research.md](./research.md), [data-model.md](./data-model.md),
+[contracts/](./contracts/), [quickstart.md](./quickstart.md)
+
+**Tests**: No implementation test suite is generated in this task list because
+the feature specification does not request TDD and the implementation stack is
+not selected yet. Each user story includes independent validation criteria.
+
+**Organization**: Tasks are grouped by user story to preserve independent
+delivery and validation.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel because it touches different files and has no
+  dependency on another incomplete task
+- **[Story]**: Maps to a user story from [spec.md](./spec.md)
+- Every task includes an exact file path
+
+## Path Conventions
+
+- Feature artifacts: `specs/001-viche-civic-platform/`
+- Architecture decision records: `specs/001-viche-civic-platform/decisions/`
+- Implementation-readiness docs: `specs/001-viche-civic-platform/readiness/`
+- Existing source paths: `services/api`, `apps/web`, `packages/schemas`,
+  `packages/policy`, `packages/verifier`, `infra`, and `docs`
+- New source-code work should extend existing paths unless an ADR explicitly
+  approves a new package or service
+
+## Phase 1: Setup (Shared Planning Infrastructure)
+
+**Purpose**: Prepare implementation-readiness structure and align Spec Kit with
+the existing monorepo without writing new application source code.
+
+- [ ] T001 Create implementation-readiness directory outline with monorepo path mapping in specs/001-viche-civic-platform/readiness/README.md
+- [ ] T002 Create architecture decision record index in specs/001-viche-civic-platform/decisions/README.md
+- [ ] T003 [P] Create requirement traceability matrix scaffold in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T004 [P] Create glossary and canonical terminology file in specs/001-viche-civic-platform/readiness/glossary.md
+- [ ] T005 [P] Create pilot scope decision record in specs/001-viche-civic-platform/decisions/ADR-001-pilot-scope.md
+- [ ] T006 [P] Create implementation stack decision record in specs/001-viche-civic-platform/decisions/ADR-002-implementation-stack.md
+- [ ] T007 [P] Create source layout decision record mapping specs to services/api, apps/web, packages/schemas, packages/policy, packages/verifier, infra, and docs in specs/001-viche-civic-platform/decisions/ADR-003-source-layout.md
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Resolve constitutional and cross-cutting decisions that block every
+user story.
+
+**CRITICAL**: No user story implementation should begin until this phase is
+complete.
+
+- [ ] T008 Map FR-001 through FR-034 to user stories and artifacts in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T009 Define constitutional gate checklist for implementers in specs/001-viche-civic-platform/readiness/constitution-gates.md
+- [ ] T010 [P] Define privacy and data-zone policy for PII, identity proofs, public discourse, and audit commitments in specs/001-viche-civic-platform/readiness/privacy-data-zones.md
+- [ ] T011 [P] Define lawful civic advisory scope and prohibited product behaviors in specs/001-viche-civic-platform/readiness/legal-scope.md
+- [ ] T012 [P] Define audit event taxonomy for all proof-producing actions in specs/001-viche-civic-platform/readiness/audit-event-taxonomy.md
+- [ ] T013 [P] Define authoritative Ukrainian and translation status rules in specs/001-viche-civic-platform/readiness/language-policy.md
+- [ ] T014 [P] Define AI assistance boundaries, provenance fields, and review states in specs/001-viche-civic-platform/readiness/ai-boundaries.md
+- [ ] T015 Define shared domain aggregate boundaries and ownership notes in specs/001-viche-civic-platform/readiness/domain-boundaries.md
+- [ ] T016 Define acceptance validation method for non-code review scenarios in specs/001-viche-civic-platform/quickstart.md
+- [ ] T017 Define existing monorepo integration map for FastAPI, Next.js, schemas, policy, verifier, infra, and docs in specs/001-viche-civic-platform/readiness/repository-merge-map.md
+
+**Checkpoint**: Foundation ready. User story phases can be worked in priority
+order or in parallel by separate owners.
+
+---
+
+## Phase 3: User Story 1 - Surface Civic Problems and Proposals (Priority: P1)
+
+**Goal**: Participants can submit civic signals/proposals and understand public
+status, similarity, moderation state, and next process step.
+
+**Independent Test**: A reviewer can trace a submitted proposal through
+submission, relation review, public status, moderation outcome, and deliberation
+eligibility using only the generated artifacts.
+
+### Implementation-Readiness Tasks
+
+- [ ] T018 [P] [US1] Expand Issue and Proposal field definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T019 [P] [US1] Define proposal submission command contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T020 [P] [US1] Define proposal graph relation rules and allowed transitions in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md
+- [ ] T021 [US1] Define duplicate, near-duplicate, alternative, support, conflict, dependency, supersession, evidence-for, and evidence-against decision rules in specs/001-viche-civic-platform/readiness/proposal-graph-policy.md
+- [ ] T022 [US1] Define moderation rationale, appeal, split, and public-safe rejection behavior for proposals in specs/001-viche-civic-platform/readiness/proposal-moderation-policy.md
+- [ ] T023 [US1] Add proposal-to-panel qualification thresholds and operator decision criteria in specs/001-viche-civic-platform/readiness/proposal-qualification.md
+- [ ] T024 [US1] Update traceability for FR-001, FR-006, FR-007, FR-008, FR-009, SC-001, and SC-006 in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T025 [US1] Document US1 validation scenario with expected proposal states and edge cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 1 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 4: User Story 2 - Verify Membership and Eligibility (Priority: P1)
+
+**Goal**: Members can register, manage consent, understand assurance levels,
+choose participation mode, and step up identity proof for higher-trust actions.
+
+**Independent Test**: A reviewer can trace a member from baseline profile to
+verified eligibility while confirming public records do not expose legal
+identity unless authorized.
+
+### Implementation-Readiness Tasks
+
+- [ ] T026 [P] [US2] Expand Member and Identity Assertion field definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T027 [P] [US2] Define membership profile command contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T028 [P] [US2] Define assurance levels and action permissions matrix in specs/001-viche-civic-platform/readiness/identity-assurance-matrix.md
+- [ ] T029 [US2] Define consent versioning, language preference, and participation mode rules in specs/001-viche-civic-platform/readiness/member-consent-policy.md
+- [ ] T030 [US2] Define public display identity and pseudonymous participation rules in specs/001-viche-civic-platform/readiness/public-identity-policy.md
+- [ ] T031 [US2] Define identity assertion expiry, revocation, and reuse prevention behavior in specs/001-viche-civic-platform/readiness/identity-proof-lifecycle.md
+- [ ] T032 [US2] Update traceability for FR-002, FR-003, FR-004, FR-021, SC-005, and relevant US2 acceptance scenarios in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T033 [US2] Document US2 validation scenario with assurance and disclosure checks in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 2 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 5: User Story 3 - Seat Rotating Deliberative Panels (Priority: P1)
+
+**Goal**: Operators can freeze eligible pools, run reproducible sortition, invite
+members, handle conflicts/refusals, seat reserves, and publish draw transcripts.
+
+**Independent Test**: A reviewer can replay the modeled draw from public-safe
+commitments and verify mandate replacement history without raw member data.
+
+### Implementation-Readiness Tasks
+
+- [ ] T034 [P] [US3] Expand Eligibility Snapshot, Sortition Draw, Panel, and Mandate field definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T035 [P] [US3] Define eligible-pool freeze contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T036 [P] [US3] Define sortition proof contract details and replay inputs in specs/001-viche-civic-platform/contracts/trust-contracts.md
+- [ ] T037 [P] [US3] Define panel and mandate lifecycle transition constraints in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md
+- [ ] T038 [US3] Define stratification, weighting, exclusion, and cooldown policy requirements in specs/001-viche-civic-platform/readiness/sortition-policy.md
+- [ ] T039 [US3] Define invitation, refusal, timeout, reserve seating, recusal, removal, and term-end behavior in specs/001-viche-civic-platform/readiness/mandate-seating-policy.md
+- [ ] T040 [US3] Define draw transcript public-safe redaction and replay rules in specs/001-viche-civic-platform/readiness/draw-transcript-policy.md
+- [ ] T041 [US3] Update traceability for FR-010, FR-011, FR-012, FR-013, FR-014, SC-002, and SC-008 in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T042 [US3] Document US3 validation scenario with pool freeze, draw, reserve, and mandate edge cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 3 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 6: User Story 4 - Deliberate, Resolve, and Follow Up (Priority: P2)
+
+**Goal**: Panels can deliberate from agenda and evidence through adopted
+resolution, official correspondence, response tracking, and public follow-up.
+
+**Independent Test**: A reviewer can trace a panel from evidence pack to
+resolution and correspondence lifecycle without losing proof or translation
+status.
+
+### Implementation-Readiness Tasks
+
+- [ ] T043 [P] [US4] Expand Deliberation Session, Evidence Artifact, Resolution, and Official Correspondence field definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T044 [P] [US4] Define resolution publication command contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T045 [P] [US4] Define official follow-up command contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T046 [P] [US4] Define resolution and correspondence proof contracts in specs/001-viche-civic-platform/contracts/trust-contracts.md
+- [ ] T047 [P] [US4] Define deliberation, resolution, and correspondence lifecycle transitions in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md
+- [ ] T048 [US4] Define evidence classification rules for facts, claims, opinions, testimony, assumptions, rumors, and emotional impressions in specs/001-viche-civic-platform/readiness/evidence-classification-policy.md
+- [ ] T049 [US4] Define consensus summary, disagreement map, transcript, and correction behavior in specs/001-viche-civic-platform/readiness/deliberation-record-policy.md
+- [ ] T050 [US4] Define official correspondence delivery proof strength, deadline, overdue, response, and escalation behavior in specs/001-viche-civic-platform/readiness/correspondence-policy.md
+- [ ] T051 [US4] Update traceability for FR-005, FR-015, FR-016, FR-017, FR-018, SC-003, SC-004, and SC-009 in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T052 [US4] Document US4 validation scenario with agenda, evidence, resolution, request, response, and overdue cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 4 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 7: User Story 5 - Audit Public Trust Without Exposing Private People (Priority: P2)
+
+**Goal**: Observers can verify public artifacts, audit records, proof bundles,
+and transparency checkpoints without access to raw personal data.
+
+**Independent Test**: A reviewer can verify the modeled public artifact and
+checkpoint flow while confirming the privacy contract blocks raw PII exposure.
+
+### Implementation-Readiness Tasks
+
+- [ ] T053 [P] [US5] Expand Audit Event and Transparency Checkpoint field definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T054 [P] [US5] Define public artifact verification interaction in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T055 [P] [US5] Define audit event, transparency checkpoint, and privacy contract details in specs/001-viche-civic-platform/contracts/trust-contracts.md
+- [ ] T056 [US5] Define audit sequence ordering, payload commitment, prior commitment, and checkpoint publication rules in specs/001-viche-civic-platform/readiness/audit-log-policy.md
+- [ ] T057 [US5] Define public-safe proof bundle redaction rules for identity, conflicts, sealed moderation, and personal evidence in specs/001-viche-civic-platform/readiness/proof-redaction-policy.md
+- [ ] T058 [US5] Define independent monitor verification outcomes for missing, altered, unavailable, and inconsistent artifacts in specs/001-viche-civic-platform/readiness/public-verification-policy.md
+- [ ] T059 [US5] Update traceability for FR-019, FR-020, FR-021, SC-002, SC-005, and public observer acceptance scenarios in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T060 [US5] Document US5 validation scenario with artifact verification and checkpoint consistency cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 5 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 8: User Story 6 - Govern Safety, Moderation, and Mandate Conduct (Priority: P3)
+
+**Goal**: Operators can enforce conduct, conflicts, moderation, incidents,
+appeals, and public-safe rationales without creating coercive or investigative
+platform behavior.
+
+**Independent Test**: A reviewer can trace incident intake, triage, decision,
+appeal/remediation, closure, and public-safe rationale while protecting sealed
+facts.
+
+### Implementation-Readiness Tasks
+
+- [ ] T061 [P] [US6] Expand Incident and conduct-related Mandate definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T062 [P] [US6] Define safety report and conduct decision interactions in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T063 [P] [US6] Define incident lifecycle transition constraints in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md
+- [ ] T064 [US6] Define forbidden conduct taxonomy for abuse of position, campaign use, personal persecution, unlawful investigation, corruption, manipulation, coercion, incitement, confidentiality misuse, and refusal to rotate out in specs/001-viche-civic-platform/readiness/mandate-conduct-policy.md
+- [ ] T065 [US6] Define incident confidentiality classification, high-priority triage, public-safe rationale, and appeal rules in specs/001-viche-civic-platform/readiness/incident-response-policy.md
+- [ ] T066 [US6] Define anti-harassment, anti-doxxing, anti-coercion, and lawful moderation boundaries in specs/001-viche-civic-platform/readiness/safety-moderation-policy.md
+- [ ] T067 [US6] Update traceability for FR-014, FR-022, FR-023, FR-024, and safety edge cases in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T068 [US6] Document US6 validation scenario with conflict, conduct, moderation, incident, appeal, and public-safe rationale cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 6 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 9: User Story 7 - Validate External Signatures and Issue Internal Attestations (Priority: P2)
+
+**Goal**: Externally signed documents can be validated through a DSS-compatible
+layer, evaluated by country policy modules, preserved as original legal evidence,
+and linked to internal Viche attestations.
+
+**Independent Test**: A reviewer can trace a signed document from upload through
+DSS-compatible validation, jurisdiction policy evaluation, internal attestation,
+audit event, and public-safe proof bundle.
+
+### Implementation-Readiness Tasks
+
+- [ ] T069 [P] [US7] Expand Signed Document, Signature Validation Report, Signature Policy Module, and Internal Signature Attestation definitions in specs/001-viche-civic-platform/data-model.md
+- [ ] T070 [P] [US7] Define signature validation and internal attestation interactions in specs/001-viche-civic-platform/contracts/interaction-contracts.md
+- [ ] T071 [P] [US7] Define signature validation proof and internal attestation proof contracts in specs/001-viche-civic-platform/contracts/trust-contracts.md
+- [ ] T072 [P] [US7] Create dedicated DSS-compatible signature contract in specs/001-viche-civic-platform/contracts/signature-contracts.md
+- [ ] T073 [US7] Define signature compatibility layer boundaries, sidecar/adapter assumptions, and failure modes in specs/001-viche-civic-platform/readiness/signature-compatibility-policy.md
+- [ ] T074 [US7] Define country policy module shape for Ukraine and other jurisdictions in specs/001-viche-civic-platform/readiness/signature-policy-modules.md
+- [ ] T075 [US7] Define external-signature-to-internal-attestation rules in specs/001-viche-civic-platform/readiness/internal-attestation-policy.md
+- [ ] T076 [US7] Define signature validation fixture requirements for accepted, rejected, revoked, expired, unknown, unsupported, and policy-failing documents in specs/001-viche-civic-platform/readiness/signature-validation-fixtures.md
+- [ ] T077 [US7] Update traceability for FR-026, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-033, FR-034, SC-010, SC-011, SC-012, and SC-013 in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T078 [US7] Document US7 validation scenario with external signature, country policy module, internal attestation, and public proof cases in specs/001-viche-civic-platform/quickstart.md
+
+**Checkpoint**: User Story 7 is specified enough for implementation planning and
+independent validation.
+
+---
+
+## Phase 10: Polish & Cross-Cutting Concerns
+
+**Purpose**: Final consistency, analysis readiness, and implementation handoff.
+
+- [ ] T079 [P] Verify all tasks preserve constitutional gates in specs/001-viche-civic-platform/readiness/constitution-gates.md
+- [ ] T080 [P] Add cross-client authoritative workflow requirements for web, mobile, messenger, public portal, operator console, and external clients in specs/001-viche-civic-platform/readiness/client-authority-policy.md
+- [ ] T081 [P] Update traceability for FR-025 and all cross-client requirements in specs/001-viche-civic-platform/readiness/traceability.md
+- [ ] T082 Add implementation handoff checklist with remaining stack, source-layout, and signature adapter decisions in specs/001-viche-civic-platform/readiness/implementation-handoff.md
+- [ ] T083 Run quickstart validation scenarios and record results in specs/001-viche-civic-platform/readiness/validation-results.md
+- [ ] T084 Review generated artifacts for terminology drift against specs/001-viche-civic-platform/readiness/glossary.md
+- [ ] T085 Prepare the feature for /speckit-analyze by confirming spec.md, plan.md, tasks.md, and signature-contracts.md alignment in specs/001-viche-civic-platform/readiness/analyze-precheck.md
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: No dependencies.
+- **Foundational (Phase 2)**: Depends on Phase 1 and blocks all user stories.
+  T017 should be completed before any source-code implementation task is added.
+- **US1, US2, US3 (P1)**: Depend on Phase 2. These can proceed in parallel
+  after foundational gates are complete.
+- **US4, US5, US7 (P2)**: Depend on Phase 2. US4 benefits from US3 mandate and
+  panel readiness; US5 and US7 can proceed once audit taxonomy exists.
+- **US6 (P3)**: Depends on Phase 2 and can proceed in parallel with other
+  stories after shared safety/privacy constraints are available.
+- **US7 (P2)**: Depends on Phase 2 and benefits from US4/US5 proof-bundle
+  concepts, but can specify signature compatibility independently.
+- **Polish (Phase 10)**: Depends on all selected user-story phases.
+
+### User Story Dependencies
+
+- **US1**: Independent after Phase 2.
+- **US2**: Independent after Phase 2.
+- **US3**: Depends on US2 concepts but can specify sortition and mandates in
+  parallel once assurance-level terms are stable.
+- **US4**: Uses panel/mandate concepts from US3 for full validation.
+- **US5**: Cross-cuts US2, US3, and US4 proof artifacts.
+- **US6**: Cross-cuts mandates, moderation, public proposals, and incidents.
+- **US7**: Cross-cuts US2 identity assurance, US4 signed correspondence, and
+  US5 public proof bundles.
+
+### Within Each User Story
+
+- Update entities before contracts where both are affected.
+- Update contracts before policy documents that depend on contract terms.
+- Update traceability after story-specific documents are complete.
+- Update quickstart after traceability and scenario artifacts are stable.
+
+### Parallel Opportunities
+
+- T003-T007 can run in parallel after T001-T002.
+- T010-T014 can run in parallel after T008-T009 start.
+- Within each user story, tasks marked [P] can run together.
+- US1, US2, and US3 can be staffed in parallel after Phase 2.
+- US5 trust/audit tasks can run in parallel with US4 deliberation tasks once
+  audit taxonomy is defined.
+- US7 signature compatibility tasks can run in parallel with US4/US5 after the
+  audit taxonomy and privacy data-zone policy are available.
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+Task: "T018 [P] [US1] Expand Issue and Proposal field definitions in specs/001-viche-civic-platform/data-model.md"
+Task: "T019 [P] [US1] Define proposal submission command contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md"
+Task: "T020 [P] [US1] Define proposal graph relation rules and allowed transitions in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md"
+```
+
+## Parallel Example: User Story 3
+
+```bash
+Task: "T034 [P] [US3] Expand Eligibility Snapshot, Sortition Draw, Panel, and Mandate field definitions in specs/001-viche-civic-platform/data-model.md"
+Task: "T035 [P] [US3] Define eligible-pool freeze contract in specs/001-viche-civic-platform/contracts/interaction-contracts.md"
+Task: "T036 [P] [US3] Define sortition proof contract details and replay inputs in specs/001-viche-civic-platform/contracts/trust-contracts.md"
+Task: "T037 [P] [US3] Define panel and mandate lifecycle transition constraints in specs/001-viche-civic-platform/contracts/lifecycle-contracts.md"
+```
+
+## Parallel Example: User Story 5
+
+```bash
+Task: "T053 [P] [US5] Expand Audit Event and Transparency Checkpoint field definitions in specs/001-viche-civic-platform/data-model.md"
+Task: "T054 [P] [US5] Define public artifact verification interaction in specs/001-viche-civic-platform/contracts/interaction-contracts.md"
+Task: "T055 [P] [US5] Define audit event, transparency checkpoint, and privacy contract details in specs/001-viche-civic-platform/contracts/trust-contracts.md"
+```
+
+## Parallel Example: User Story 7
+
+```bash
+Task: "T069 [P] [US7] Expand Signed Document, Signature Validation Report, Signature Policy Module, and Internal Signature Attestation definitions in specs/001-viche-civic-platform/data-model.md"
+Task: "T070 [P] [US7] Define signature validation and internal attestation interactions in specs/001-viche-civic-platform/contracts/interaction-contracts.md"
+Task: "T071 [P] [US7] Define signature validation proof and internal attestation proof contracts in specs/001-viche-civic-platform/contracts/trust-contracts.md"
+Task: "T072 [P] [US7] Create dedicated DSS-compatible signature contract in specs/001-viche-civic-platform/contracts/signature-contracts.md"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First
+
+1. Complete Phase 1 and Phase 2.
+2. Complete US1, US2, and US3 because the Viche MVP requires public civic
+   signals, verified membership, and panel seating.
+3. Stop and validate the three P1 stories with quickstart scenarios.
+4. Add US4 for resolutions and official follow-up.
+5. Add US5 and US7 before public growth and signed correspondence pilots.
+6. Add US6 before broad public participation.
+
+### Incremental Delivery
+
+1. Foundation: constitution gates, traceability, privacy, audit taxonomy.
+2. Signal layer: issues, proposals, proposal graph, moderation rationale.
+3. Trust layer: membership, assurance, eligibility, sortition, mandates.
+4. Deliberation layer: evidence, sessions, resolutions, correspondence.
+5. Signature compatibility: external validation, policy modules, internal
+   attestations.
+6. Public trust and safety: audit verification, transparency, incidents,
+   conduct, moderation.
+
+### Parallel Team Strategy
+
+With multiple contributors:
+
+- One owner maintains traceability, constitution gates, and repository merge map.
+- One owner handles civic signal/proposal artifacts.
+- One owner handles membership/sortition/mandates.
+- One owner handles deliberation/follow-up.
+- One owner handles audit/privacy/safety cross-cutting artifacts.
+- One owner handles signature compatibility, DSS adapter policy, and
+  jurisdiction modules.
+
+## Notes
+
+- This task list intentionally does not create new source code. The merged
+  GitHub repository already has an initial implementation stack and source
+  layout, and these tasks align future implementation to it.
+- Tasks are still implementation-oriented: they define the artifacts required to
+  make later coding tasks safe, testable, and aligned with the constitution.
+- After completing this task list, run `/speckit-analyze` before generating
+  source-code implementation tasks.
