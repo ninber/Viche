@@ -393,3 +393,19 @@ With multiple contributors:
   make later coding tasks safe, testable, and aligned with the constitution.
 - After completing this task list, run `/speckit-analyze` before generating
   source-code implementation tasks.
+
+## Phase 11: Convergence
+
+- [ ] T086 Implement signed append-only journal records, public transparency checkpoints, export endpoints, and verifier validation for authoritative civic actions per Constitution II, FR-019, FR-020 (partial)
+- [ ] T087 Implement privacy data zones, identity-proof/PII vault separation, sealed moderation handling, and least-privilege access controls per Constitution III, FR-004, FR-021 (partial)
+- [ ] T088 Implement member registration, consent, participation modes, progressive assurance levels, assurance transitions, expiry, revocation, and Keycloak/WebAuthn integration per FR-002, FR-003, US2 (partial)
+- [ ] T089 Implement issue/signal/evidence intake, proposal graph workflow rules, moderation rationale, split/appeal paths, and panel qualification thresholds per FR-006, FR-007, FR-008, FR-009, US1 (partial)
+- [ ] T090 Implement verifiable eligible-pool snapshots, policy commitments, stratification/weighting/exclusion/cooldown rules, randomness commitments, replay bundles, and replacement history per FR-010, FR-011, SC-002, US3 (partial)
+- [ ] T091 Implement panel and mandate lifecycle states for invitation, acceptance, refusal, timeout, conflict disclosure, recusal, removal, reserve replacement, conduct enforcement, and term-end rotation per FR-012, FR-013, FR-014, SC-008, US3, US6 (partial)
+- [ ] T092 Implement deliberation sessions, agendas, evidence packs, evidence classification, transcripts/minutes, consensus summaries, disagreement maps, correction records, official correspondence lifecycle, and follow-up status per FR-015, FR-016, FR-017, FR-018, US4 (partial)
+- [ ] T093 Implement public discovery and observer verification surfaces for issues, proposals, resolutions, official requests, responses, deadlines, transparency artifacts, proof bundles, overdue states, and escalation status per FR-001, FR-018, US5 (partial)
+- [ ] T094 Implement AI artifact provenance, source-scope metadata, human-review state, reversibility, and enforcement that AI cannot become authoritative for identity, eligibility, sortition, mandate, tally, or official Viche position per FR-023, FR-024, SC-007 (missing)
+- [ ] T095 Implement DSS-compatible signature validation, external signed document preservation, country/jurisdiction policy modules including Ukraine, validation reports, and internal Viche signature attestations per FR-026, FR-027, FR-028, FR-029, FR-030, FR-031, FR-032, FR-033, FR-034, US7 (missing)
+- [ ] T096 Implement authoritative Ukrainian originals, versioned translations, translation status, and official certification metadata for resolutions and correspondence per FR-005, Constitution V (partial)
+- [ ] T097 Implement shared API contracts and role-equivalent workflow coverage for web, mobile, messenger, public portal, operator console, and external clients so no client becomes a separate source of truth per FR-025, plan: API-first clients (partial)
+- [ ] T098 Add schema contract tests, sortition replay tests, audit-log integrity tests, privacy boundary tests, moderation workflow tests, correspondence lifecycle tests, DSS/signature validation fixture tests, and public verification scenario tests per plan: Testing (partial)
