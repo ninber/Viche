@@ -350,3 +350,39 @@ review owner, decision, appeal state, public-safe rationale, remediation state.
 - Operator moderation and incident queues
 
 Derived read models must not become sources of truth.
+
+## Software-origin and poll extensions (FR-035–046)
+- NodeIdentity: stable node ID, genesis commitment, trust-root ID, public node key.
+- AuthorizedSource: canonical repository immutable provider ID plus URI, allowed
+  ref/workflow identity, approval record and epoch. URI alone is not identity.
+- ReleaseManifest: content digest, source commit/tree, per-component OCI/binary
+  digests, dependency locks/SBOM commitments, builder provenance, migration,
+  policy and schema compatibility, signed approval and version.
+- PolicyManifest: canonical effective procedural and security policy versions,
+  digest, approved governance decision; never publish secrets or low-entropy
+  secret hashes.
+- TrustEpoch: predecessor, source/release/policy/root, activation boundary,
+  governance decision, checkpoint and current status.
+- GovernanceDecision: canonical Ukrainian document digest, authority/policy,
+  quorum evidence, distinct signer references, scope, effective time, prior
+  epoch and transition signature set. External legal signature evidence separate.
+- DeploymentEvidence: release/manifest/observed digests, node/workload identity,
+  independent issuer, nonce, validity, assurance profile, report commitment.
+- ArtifactOriginProof: document digest, node ID, release/policy/system fingerprint,
+  trust epoch, signing key, evidence reference, journal inclusion reference,
+  signed envelope. Witnessed checkpoint may be delivered as detached proof later.
+- WitnessedCheckpoint: node, epoch, range/head/root, prior checkpoint, signer
+  and independent witness receipts, proof and publication times.
+- TrustIncident: external alert, evidence, affected epoch/range, suspension,
+  authorized recovery decision, public-safe status and dispute history.
+- PollVersion: issue/territory, author public role, question and answers, rules
+  digest, eligibility basis, open/close, prior version and moderation status.
+- EligibleResponse: poll version, private scoped uniqueness key, option,
+  receipt commitment; publish aggregates only and suppress privacy-risk cells.
+- DiscoveryBatch: frozen candidate set hash, engagement definition and
+  denominators, strata, seed commitment, algorithm version, chosen items,
+  empty/overflow bands and duplicate-cluster rules.
+- ExposureAggregate: view/exposure counts, eligible/responded counts,
+  privacy policy version, window and denominator provenance.
+- OfficeholderCredential: office and scope, authoritative verification source,
+  term, expiry, revocation, verified public role separate from administration.

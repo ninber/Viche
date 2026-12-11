@@ -143,3 +143,11 @@ Public proof artifacts must not expose:
 
 Where personal data must be removed or tombstoned, public commitments may remain
 only if they do not reveal the personal data itself.
+
+## Software origin extension
+Authoritative audit events, resolutions, outgoing correspondence and checkpoints
+MUST reference an ArtifactOriginProof or a signing envelope containing node,
+release, policy, epoch, evidence and key commitments. Independent witnesses
+validate consistency against their last accepted head. The verifier MUST
+separate external legal signatures from platform acceptance and report
+unverified or revoked state. See [software-origin-contract.md](./software-origin-contract.md).

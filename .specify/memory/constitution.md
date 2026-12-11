@@ -1,11 +1,11 @@
 <!--
 Sync Impact Report
-Version change: template -> 1.0.0
-Modified principles: template placeholders -> Viche governance principles
+Version change: 1.0.0 -> 1.1.0 (proposed; effective upon formal ratification)
+Modified principles: II extended; new VI on software provenance and independent trust
 Added sections: Operating Constraints; Spec-Driven Workflow and Quality Gates
 Removed sections: none
 Templates requiring updates: checked .specify/templates/spec-template.md, plan-template.md, tasks-template.md
-Follow-up TODOs: none
+Follow-up TODOs: ratify by authorized governance; establish independent key custody and witnesses before real pilot
 -->
 
 # Viche Constitution
@@ -75,6 +75,25 @@ of truth for identity, eligibility, sortition, tallying, mandate authority, or
 official Viche will. Human review, provenance, and reversibility are mandatory
 for AI-assisted civic outputs.
 
+### VI. Verifiable Software Origin and Continuity
+An official Viche node MUST bind every authoritative document, event and
+checkpoint to its stable node identity, authorized software release,
+effective procedural/security policy and trust epoch. Independent verification
+MUST distinguish approved changes, independent forks, unverified deployments,
+and broken or conflicting history. A change of authoritative repository or
+trust root MUST be explicitly authorized by a signed governance decision
+under the previously trusted rules, with a public transition record; a Git
+administrator MUST NOT be sufficient to grant that authority.
+
+No operator-controlled application may be its sole verifier or hold unrestricted
+authoritative signing power. Signing and checkpoint acceptance MUST fail
+closed when independent deployment evidence is absent, expired or inconsistent.
+Publicly witnessed checkpoints MUST make subsequent conflicting history
+detectable. This guarantees detectability relative to independent trusted
+evidence, not the impossibility of compromise or erasure before witnessing.
+Independent forks remain permitted; they MUST NOT silently inherit official
+node identity, trust keys or journal continuity.
+
 ## Operating Constraints
 
 Viche MUST be API-first and protocol-first. User interfaces, messenger bots,
@@ -101,6 +120,10 @@ specifications except as explicit external constraints already established by
 project source documents.
 
 Implementation plans MUST pass these gates before tasks are generated:
+
+- Software-origin gate: plans define approved release provenance, runtime
+  assurance limits, independent signing, witnessed continuity and authorized
+  repository/key transitions.
 
 - Legal-scope gate: the feature remains civic, advisory, and non-electoral.
 - Trust gate: authoritative actions define audit records and verification paths.
@@ -133,4 +156,6 @@ Every new feature spec and implementation plan MUST include a constitution check
 Reviewers MUST block work that violates the constitution unless the plan records
 an approved exception, a mitigation, and a follow-up governance decision.
 
-**Version**: 1.0.0 | **Ratified**: 2026-07-11 | **Last Amended**: 2026-07-11
+**Version**: 1.1.0 (proposed amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
+
+This repository amendment records the project owner's technical requirement; it is not itself a legal board resolution or a production trust-root authorization.

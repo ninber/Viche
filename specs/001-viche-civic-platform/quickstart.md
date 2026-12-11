@@ -127,3 +127,17 @@ generation is explicitly requested.
 
 **Expected outcome**: Spec Kit planning and the existing monorepo implementation
 shape are aligned.
+
+## Readiness acceptance walkthrough (future, not implemented)
+Run via GitHub Actions with synthetic users: provision clean DB, authenticate
+verified and unverified actors, submit/relate a territorial problem and poll,
+freeze eligibility snapshot, replay draw, accept/recuse/replace mandates, collect
+votes and minority position, validate external signature fixtures, issue a
+signed Ukrainian resolution under a verified deployment, publish witnessed
+checkpoint, send simulated official correspondence and record reply/outcome.
+Use independently obtained verifier/trust root to validate exported artifacts.
+Repeat with modified code/policy, unauthorized repository, stale evidence,
+tampered journal, duplicate response and backup rollback: authoritative issuance
+must fail. Rehearse authorized transition and verify old and new proof sets.
+Record Actions run links, metrics, negative outcomes and gate decision in
+[readiness.md](./readiness.md); never use actual participants before P5.

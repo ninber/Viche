@@ -409,3 +409,82 @@ With multiple contributors:
 - [ ] T096 Implement authoritative Ukrainian originals, versioned translations, translation status, and official certification metadata for resolutions and correspondence per FR-005, Constitution V (partial)
 - [ ] T097 Implement shared API contracts and role-equivalent workflow coverage for web, mobile, messenger, public portal, operator console, and external clients so no client becomes a separate source of truth per FR-025, plan: API-first clients (partial)
 - [ ] T098 Add schema contract tests, sortition replay tests, audit-log integrity tests, privacy boundary tests, moderation workflow tests, correspondence lifecycle tests, DSS/signature validation fixture tests, and public verification scenario tests per plan: Testing (partial)
+
+## Phase 12: Executable convergence and pilot gates (2026-12-11)
+The following unchecked tasks refine the broad T086–T098 epics. They are
+implementation tasks, not claims of completion. Phase order P0→P1→P2→P3→P4→P5;
+P6 deferred. Within each gate use test-first, dependency-aware execution and
+parallelize only disjoint work. FR ranges inclusive. Every task requires
+implementation, tests, Actions evidence, documentation and convergence status.
+
+### P0
+
+- [ ] T099 Baseline and map every T001–T098 and FR/SC to code/tests; integrate Spec Kit without discarding prior tasks; record unresolved drift in readiness.md (T086–T098)
+- [ ] T100 Add protected CI lanes, dependency locks, reproducible migrations, isolated self-hosted runner for trusted experiments, hosted PR checks and artifact retention in .github/workflows/ (FR-046)
+- [ ] T101 Add real PostgreSQL integration fixture and browser E2E harness; establish baseline and negative tests before fixes in services/api/tests and apps/web tests (FR-025, FR-046)
+
+### P1
+
+- [ ] T102 Replace self-declared assurance and actor IDs with verified Keycloak identity, passkey/step-up and provider adapter; reject self-escalation; privacy zones and uniqueness in services/api (FR-002–004, FR-021)
+- [ ] T103 Enforce deny-by-default RBAC/ABAC, territorial scope, authenticated audit actors and policy enforcement on every write/read boundary; negative permission matrix (FR-003, FR-021, FR-045)
+- [ ] T104 Implement canonical event format, serialized journal head append, immutable DB permissions and signed commitments; test concurrent append and altered payload (FR-019–020, FR-040)
+- [ ] T105 Implement verifier recomputation, sequence, signature, Merkle inclusion/consistency, export, public-safe privacy and independent checkpoint tests in packages/verifier (FR-019–021, FR-040)
+- [ ] T106 Define governance decision and independent role/key custody/appeal/recovery model; prepare ratification package; use test threshold only until approved (FR-038–039, FR-045)
+- [ ] T107 Research and select release provenance and runtime assurance profiles (R-ORIGIN-01/02); record measured limitations, alternatives and ADR (FR-036–039)
+- [ ] T108 Implement signed release/policy manifests, immutable artifact digests, trusted repo/provider/builder identity and CI build attestations; negative provenance tests (FR-035–038)
+- [ ] T109 Implement node genesis, epoch/fingerprint and signed authorization/transition validation; test normal upgrade, unauthorized source, fork, authorized migration, rotation and rollback (FR-035, FR-038–041)
+- [ ] T110 Implement separately administered verifier/signer boundary, nonce/freshness runtime evidence and fail-closed authorization; no production signing keys on CI or app host (FR-036–039)
+- [ ] T111 Implement independent witness/mirror monitoring, checkpoint quorum, continuity and incident/recovery; test conflicting histories, outage and stale backup (FR-039–041)
+- [ ] T112 Implement artifact envelope and independent verifier status dimensions; bind origin and journal proof, preserve externally signed originals; test all negative trust fixtures (FR-035–041, SC-014–016)
+
+### P2
+
+- [ ] T113 Implement issue/evidence intake, territorial eligibility, human-reviewed duplicate/alternative links, split/appeal and moderation lifecycle; enforce evidence privacy (FR-006–009, FR-022)
+- [ ] T114 Implement poll versions, eligibility, answer uniqueness, close/revision workflow, aggregate results/denominators; private ballots and public-safe proof (FR-042, SC-017)
+- [ ] T115 Research stratified discovery R-POLL-01; measure visibility and skew under synthetic inputs, document approved denominator and empty/overflow behavior (FR-043)
+- [ ] T116 Implement replayable randomized discovery with committed candidate sets, deduplication, non-personalized feed and exposure metrics; tests for sparse/skewed bands (FR-043, SC-017)
+- [ ] T117 Deliver accessible Ukrainian web flows for registration, discovery, polls, issues and appeals; no separate UI source of truth; integration/browser tests (FR-001, FR-005–009, FR-025, FR-042–043)
+
+### P3
+
+- [ ] T118 Implement frozen eligible pool with independently auditable eligibility, stratification, exclusions, cooldown and policy commitment (FR-010–011)
+- [ ] T119 Implement precommitted external randomness beacon and reproducible sortition, verified beacon signatures, no client-supplied arbitrary production seed, replay proofs (FR-011, SC-002)
+- [ ] T120 Implement invite/accept/refuse/timeout/conflict/recusal/reserve replacement/removal/expiry; no active mandate before acceptance; test unauthorized transitions (FR-012–014, SC-008)
+- [ ] T121 Implement agenda, sessions, evidence classification, minutes, corrections, consensus/disagreement and panel UX (FR-015–016)
+- [ ] T122 Implement ballot eligibility, quorum, uniqueness, close, tally and dissent proofs; draft→adopt→sign→publish state machine, block direct publish (FR-015–020, SC-003)
+- [ ] T123 Implement DSS-compatible validation adapter, jurisdiction policy and Ukrainian signature fixtures, revocation/time validation, original preservation and separate internal attestation (FR-026–034, SC-010–013)
+- [ ] T124 Integrate signed resolution origin proof with independent signer/checkpoints, official Ukrainian text and versioned translation; independently replay complete panel case (FR-005, FR-035–041, SC-009)
+
+### P4
+
+- [ ] T125 Implement official correspondence dispatch adapters, delivery evidence confidence, response linking, deadlines, escalation and closure; simulated delivery first (FR-017–018, SC-004)
+- [ ] T126 Implement notifications, acknowledgement, public-safe timelines, accessibility and outcome evidence; dashboard differentiates response from resolved problem (FR-001, FR-018, FR-025, FR-046)
+- [ ] T127 Run local synthetic end-to-end case across all roles and verify offline artifacts, replay, abuse and recovery; record Actions evidence and remaining gaps (FR-046, SC-018)
+
+### P5
+
+- [ ] T128 Complete threat model and data handling/retention/erasure procedures, independent security review, audit of moderation and abuse, accessibility and incident drills (FR-021–022, FR-045–046)
+- [ ] T129 Run backup restore/rollback/failover, load ramp to 2,500 peak concurrent users, establish latency/error/resource budgets and verify against approved pilot profile (FR-040, FR-046)
+- [ ] T130 Obtain formal governance authorization, identity/signature provider access, separate key custodians, independent witnesses and approved assurance/recovery policy; record genuine external blockers (FR-036–041, FR-045–046)
+- [ ] T131 Release acceptance review: zero unresolved critical/high blockers, all P0–P5 gates evidence, signed authorization and public pilot scope; no claims based solely on green CI (SC-014–018)
+
+### P6
+
+- [ ] T132 Federation separate spec: signed import/export, node trust roots, provenance, reject unverified imports, local autonomy per Plan_2.md; do not activate in pilot (FR-041, Plan_2)
+- [ ] T133 Officeholder cabinet separate spec: verified office/territory/expiry, structured questions and public replies, equal discovery, no private messaging or administrative power (FR-044)
+- [ ] T134 AI assistance separate spec: provenance, human review, reversibility, no authoritative decisions, evaluation; media and additional client adapters after pilot (FR-023–025)
+
+### Epic traceability
+T086→T104–112; T087→T102–105,T113,T128; T088→T102–103;
+T089→T113–117; T090→T118–119; T091→T120; T092→T121–125;
+T093→T105,T112,T126; T094→T134; T095→T123–124;
+T096→T117,T124,T126; T097→T101,T117,T126,T132–134;
+T098→T101 and all implementation gate tests.
+FR-035–041→T104–112,T124,T130; FR-042–043→T113–117;
+FR-044→T133; FR-045→T103,T106,T128,T130; FR-046→T099–101,T127–131.
+SC-014–016→T109–112,T124,T127,T130–131; SC-017→T114–117;
+SC-018→T127–131. Existing FR/SC traceability remains in earlier tasks.
+
+**Stop conditions**: only stop execution for unavailable external access,
+formal governance decision, real safety risk or failed gate without safe
+automated remedy. No real participant data or official signatures until P5.

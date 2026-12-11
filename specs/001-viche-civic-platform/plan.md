@@ -6,11 +6,10 @@
 **Input**: Feature specification from
 `/specs/001-viche-civic-platform/spec.md`
 
-**Planning Scope**: Merged repository planning. The GitHub repository already
+**Planning Scope**: Implementation convergence and gated pilot readiness (2026-12-11). Merged repository planning. The GitHub repository already
 contains a FastAPI/Next.js development skeleton, shared JSON schemas, policy
 package, verifier package, docs, and local infrastructure. This plan governs
-alignment of the Spec Kit artifacts with that repository; it does not authorize
-new source-code implementation beyond explicit follow-up tasks.
+alignment of the Spec Kit artifacts with that repository; the execution order and concrete implementation tasks below govern later source-code work. This planning change does not itself implement or deploy the system.
 
 ## Summary
 
@@ -206,3 +205,78 @@ See:
 - **Signature compatibility gate**: PASS. External signatures remain preserved
   legal evidence, while internal Viche attestations are separate workflow proofs
   linked to validation reports and audit events.
+
+## Implementation convergence and pilot release sequence (2026-12-11)
+
+Baseline: main 5464220fe3484bf0e79fd3a27880411f745b4a4e; Spec Kit branch
+cce1956bdfe04cb39aa122d9ccbfb34b14c55db2. Earlier T001–T085 are documentation
+alignment; T086–T098 remain broad convergence epics, not verified completion.
+Detailed T099 onward supersede their execution granularity; retain IDs and
+traceability. Do not count the current API's pilot labels as production readiness.
+
+| Gate | Objective | Required evidence | Dependencies |
+|---|---|---|---|
+| P0 Baseline | integrate Spec Kit, inventory, CI isolation, schema/migration reproducibility | clean checkout, requirements trace, baseline test reports | none |
+| P1 Trust | identity, RBAC, append-only signed journal, independent release/runtime verification, governance trust model | negative trust tests, independent verifier, witnessed continuity, authorized transition rehearsal | P0 |
+| P2 Signals | territorial issues, evidence, poll versions, moderated graph, appeals, diversified discovery | real PostgreSQL integration, duplicate/denominator/privacy/replay tests | P1 |
+| P3 Deliberation | frozen eligible pool, beacon draw, mandates, evidence, quorum, votes, resolutions, external signatures | independent draw and tally replay; mandate expiry and signing tests | P1–P2 |
+| P4 Follow-up | correspondence, delivery confidence, replies, deadline, outcome, notifications, public proof UI | complete local case and independent proof review; outage/recovery exercises | P3 |
+| P5 Pilot | security/privacy audit, accessible UX, backup/restore, load, independent trust operation | signed readiness report and authorization; no unresolved critical/high release blockers | P1–P4 |
+| P6 Expansion | federation, officeholder cabinet, AI assistance, media, additional clients | separately scoped specs and gates; no public launch dependency | P5 |
+
+P0–P4 may use synthetic identities, test keys, test witnesses and fixtures only.
+P5 public participation and authoritative real issuance require ratified governance,
+lawful identity/signature provider access, independent key custodians/witnesses,
+and an approved data handling policy. These are actual release blockers, not
+tasks a developer can declare complete unilaterally.
+
+### Software origin and runtime trust design
+Use signed canonical release manifests, immutable OCI digests and build provenance
+(Sigstore/Cosign + SLSA/in-toto candidates; pin trusted builder/workflow and repo
+identity, not mutable tags). Manifest also commits migrations, policy/schema and
+dependency locks, and security-relevant effective configuration (no secret
+values; protected commitments for sensitive settings). Keep separate stable node
+ID and per-version fingerprint. Sign governance authorization separately from
+CI build signing. Verify through independently distributed trust roots and an
+external signer/verifier under separate administration. Use short-lived
+nonce-bound evidence with anti-replay and monotonic epoch/checkpoint constraints.
+Admission-time digest verification is baseline, not proof of execution after a
+root compromise. Research TPM measured boot/remote attestation and isolated
+workload identity/key release; require an explicitly approved assurance
+profile and fail closed where required evidence cannot be obtained. Never claim
+arbitrary runtime integrity solely from source signature or container hash.
+
+Implement serial append transaction (single head lock or equivalent), canonical
+encoding, payload and entry hash recomputation, signatures, Merkle inclusion
+and consistency proofs, independent external witnesses/mirrors and monitoring.
+A conflicting head must not receive trusted continuation signatures. External
+witness availability/threshold and freshness are policy parameters; provisional
+events cannot be passed off as final. During trust failure block authoritative
+writes/signing; preserve read access with stale/untrusted warning and incident
+records outside suspect host; reconcile only by visible authorized recovery.
+
+Reference [software-origin-contract.md](./contracts/software-origin-contract.md).
+Separate external legal signatures from internal platform proof. Do not claim
+that a valid external signature becomes cryptographically invalid just because
+a Viche deployment loses trust.
+
+### Pilot governance decisions still requiring formal approval
+Legal body and signatories, threshold and succession, independent witness
+operators/quorum, key custody and recovery, trust profile/hardware and freshness,
+membership/territorial eligibility policy, funding disclosure and appeal body.
+Planning assumes threshold independent authorization (no single admin) and
+fail-closed authoritative actions. Numeric thresholds are research/test
+parameters, not enacted governance rules.
+
+### CI and measurement
+Use GitHub Actions for all tests. Baseline repository CI uses hosted Ubuntu.
+Prepare protected, isolated self-hosted runner for controlled experiments;
+never execute untrusted fork PR code or release-signing keys on it. Use hosted
+PR checks and least-privilege permissions. PostgreSQL/Keycloak integration,
+schema compatibility, browser E2E, verifier cross-implementation fixtures,
+negative/abuse/concurrency tests, backup restore and load reports are separate
+gates. No real credentials in fixtures/artifacts. Record run URL, commit,
+environment, metrics, failure reason and retest in readiness log.
+Pilot target retained from existing plan: 25,000 MAU and 2,500 concurrent
+users; establish latency/error/resource budgets and test them before public
+pilot, scale profile not evidence of actual demand.

@@ -74,3 +74,15 @@ Technical features should reinforce this posture through permissions, audit trai
 - Add tests with implementation changes once code exists.
 - Do not introduce generated artifacts, local secrets, dependency folders, build outputs, or editor state into git.
 - Use concise commits with clear scopes.
+
+## Spec Kit implementation and official deployment trust
+Use `.specify/memory/constitution.md` and `specs/001-viche-civic-platform/`.
+Follow `spec.md → plan.md → tasks.md → analyze → implement → verify → converge`;
+maintain requirement IDs, acceptance tests and readiness evidence. T099 onward
+are the detailed convergence sequence; do not mark older epics complete until
+all mapped work is verified. Run tests via GitHub Actions, never allow untrusted
+PR code on self-hosted runners or give runners production signing keys.
+No deployment is authoritative merely because it reports an upstream Git SHA.
+Changes to trusted repository, authority and root require signed governance
+authorization and public continuity. Distinguish proposed constitution amendments
+from ratified decisions. See software-origin contract and readiness gates.

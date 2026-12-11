@@ -270,3 +270,22 @@ artifacts should guide and validate that codebase rather than replace it.
   would discard existing implementation work.
 - Keep Spec Kit outside the GitHub repository: rejected because feature
   traceability and `/speckit-analyze` need to travel with the codebase.
+
+## Additional research tracks (not approved implementation dependencies)
+R-ORIGIN-01: Compare Sigstore/Cosign, SLSA provenance, in-toto attestations and
+TUF-style independent trust-root rotation; pin builder identity and digest.
+References: https://docs.sigstore.dev/cosign/verifying/verify/ ;
+https://slsa.dev/spec/ ; https://theupdateframework.io/ .
+R-ORIGIN-02: Compare isolated signer/HSM/remote signing, TPM measured boot,
+remote attestation and workload isolation. Evaluate root compromise, runtime
+TOCTOU, nonce/replay, independent verifier key release, availability and hardware
+on runner. No assurance claim beyond measurement and threat model.
+R-ORIGIN-03: Evaluate RFC 9162-style transparency consistency, external witnesses,
+quorum/equivocation, recovery and privacy; optional external public-chain
+anchoring only if it improves measured independent retention. Reference:
+https://www.rfc-editor.org/rfc/rfc9162 . Do not introduce a cryptocurrency.
+R-POLL-01: Compare 20 engagement strata with uniform sampling and randomized
+rotation under synthetic skewed distributions; define denominator, empty bands,
+overflow >50%, anti-spam, fairness over time, confidence limits and distinct
+issue clustering. Do not mistake self-selected responses for representation.
+Record design decision, benchmark, threat assumptions and rejected options in ADRs.

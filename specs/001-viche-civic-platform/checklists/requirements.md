@@ -45,3 +45,11 @@ to planning
 - Planning may add technical context from `Architecture.md` and
   `TechnicalTask.md`, but implementation tasks remain out of scope for this
   scaffold.
+
+## Convergence review (2026-12-11)
+- [x] US8–US9 have independently testable acceptance scenarios.
+- [x] FR-035–046 and SC-014–018 mapped to implementation tasks and gates.
+- [x] Runtime proof distinguished from source/build provenance and legal signature.
+- [x] Explicit fork, approved migration, outage, revocation, rollback and recovery.
+- [ ] Independent authority, thresholds, trust profile and witness operators ratified.
+- [ ] Full implementation and security verification evidence collected.

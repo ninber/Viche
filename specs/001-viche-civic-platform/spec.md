@@ -201,6 +201,54 @@ proof publication.
    external evidence and document hash, not a rewritten or substituted legal
    signature.
 
+### User Story 8 - Independently Verify Official Viche Origin (Priority: P0)
+As a citizen, recipient or independent auditor, I can verify that an official
+artifact comes from an authorized node, software release and policy epoch
+without trusting the server that serves it.
+
+**Independent Test**: use a separately obtained verifier and trust bundle;
+validate a legitimate document and witnessed checkpoint, then reject a changed
+binary/configuration, unsigned release, unauthorized repository transition,
+replayed attestation, and conflicting checkpoint. A lawful independent fork
+is labeled as a different node, not condemned as invalid software.
+
+**Acceptance Scenarios**:
+1. Given an approved release and independently confirmed deployment, when a
+   valid resolution is issued, then its envelope binds document digest,
+   node, release, policy, epoch, key and journal inclusion reference.
+2. Given a changed or unverifiable runtime, when a privileged action is
+   attempted, then no authoritative signature/checkpoint is issued, reads
+   can remain available and the independent monitor raises an alert.
+3. Given a repository migration, when the prior governance threshold and
+   new source provenance are verified and the transition is witnessed, then
+   new documents show a new fingerprint linked to the old epoch; old proofs
+   remain verifiable under historical policy.
+4. Given an administrator rewrites local history or restores an old backup,
+   then the external witness and verifier detect inconsistency with the last
+   accepted head, and prevent an apparently continuous trusted history.
+5. Given a key is compromised, then independently published revocation and
+   recovery status distinguish affected proofs, historical evidence and
+   new authorized epochs; original external legal signatures are unchanged.
+
+### User Story 9 - Discover and Participate in Civic Polls (Priority: P1)
+As a member, I can create or join a lawful territorial civic question, see
+similar problems grouped without silently merging distinct alternatives, and
+participate in a short diversified discovery feed rather than a popularity race.
+**Independent Test**: create polls across different engagement bands, exercise
+duplicate/alternative/appeal flows, and verify a replayable non-personalized
+stratified sample with correct denominators and one eligible response per poll.
+**Acceptance Scenarios**:
+1. Eligible member can respond once per poll under disclosed versioned rules;
+   closure produces counts, denominators and audit commitments.
+2. The discovery feed selects at most one random poll per engagement band
+   (initial research baseline: 20 bands over observed 0–50% range), discloses
+   empty bands and overflow handling, and avoids duplicate issue clusters.
+3. Public reports distinguish participation, exposure, support and coverage;
+   no self-selected sample is labeled as the population's representative will.
+4. Authorized elected officeholders may later submit official questions within
+   their territorial scope, with disclosed role, no administrative privileges
+   and no electioneering, private messaging or preferential feed placement.
+
 ### Edge Cases
 
 - A person wants to participate publicly without revealing legal identity.
@@ -329,6 +377,44 @@ proof publication.
   validation status and internal attestation status without exposing private key
   material, raw identity-provider payloads, or sealed personal data.
 
+- **FR-035**: Bind authoritative artifact and journal commitments to stable node
+  identity, verified release digest, policy digest, trust epoch and signing key.
+- **FR-036**: Verify signed source/release provenance, actual deployed component
+  digests and effective security/procedural configuration independently;
+  distinguish build provenance from runtime evidence.
+- **FR-037**: Reject authoritative issuance for unauthorized, stale, revoked or
+  unverifiable runtime/release/policy; expose explicit trust status and alert
+  outside the affected node. Never rely on a self-reported Git SHA alone.
+- **FR-038**: Require signed, threshold-authorized governance records for source
+  repository, trust-root or authority-policy changes, including predecessor,
+  successor, effective epoch, key changes and public checkpoint references.
+- **FR-039**: Keep signing authority outside application/admin control;
+  publish trust roots, rotation/revocation and recovery records; support
+  independent verification and authorized historical validation.
+- **FR-040**: Publish independently retained signed checkpoints and consistency
+  proofs; detect rollback, fork, deletion, reordering and equivocation relative
+  to witnessed history; prevent silently accepting a conflicting continuation.
+- **FR-041**: Independent forks MUST use their own node trust identity unless
+  an authorized migration preserves continuity; verifier distinguishes
+  signature validity, legal signature status, software origin, procedure and
+  journal proof, with explicit assurance limits.
+- **FR-042**: Provide territorial, versioned non-electoral civic polls, eligible
+  responses, close/revise rules, denominator and aggregate result provenance,
+  no duplicate eligible responses, privacy and appeal protections.
+- **FR-043**: Provide auditable stratified random poll discovery and human-reviewed
+  duplicate/alternative grouping; report coverage, empty strata and uncertainty;
+  distinguish member responses from population-level inference.
+- **FR-044**: Provide optional territorially constrained verified officeholder
+  questions and limited public structured responses without privileged access;
+  delivery is deferred until local pilot exit.
+- **FR-045**: Define governance authority and separation of duties for rule
+  changes, moderation appeals, release approval, funding/conflicts, independent
+  audit, suspension and recovery; technical administrators cannot grant
+  themselves governance authority.
+- **FR-046**: An official pilot MUST complete an end-to-end local civic case
+  from signal/poll to documented response, outcome and independently verified
+  proof; release gates and evidence must be published.
+
 ### Key Entities *(include if feature involves data)*
 
 - **Member**: A participant profile with consent state, language preferences,
@@ -376,6 +462,12 @@ proof publication.
   an external validation result to an internal workflow action, audit event, and
   document commitment without replacing the external legal signature.
 
+Additional entities: Node Identity, Authorized Source, Release Manifest,
+Build Provenance, Deployment Evidence, Policy Manifest, Trust Epoch,
+Governance Decision, Signing Authority, Witnessed Checkpoint, Trust Incident,
+Artifact Origin Proof, Poll Version, Eligible Response, Discovery Batch,
+Exposure Aggregate and Officeholder Credential. See [data-model.md](./data-model.md).
+
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
@@ -410,6 +502,20 @@ proof publication.
 - **SC-013**: Public observers can distinguish original external signature
   status from internal Viche attestation status in every published proof bundle
   that contains signature material.
+
+- **SC-014**: 100% of official pilot artifacts/checkpoints verify against an
+  independently distributed trust root, release/policy evidence and inclusion proof.
+- **SC-015**: All defined negative trust fixtures (modified code/config, wrong
+  source/build identity, expired evidence, rollback, split history, revoked
+  key, unapproved migration) are rejected or visibly marked untrusted;
+  no accepted authoritative output on failure.
+- **SC-016**: Authorized source migration, upgrade, key rotation and disaster
+  recovery preserve independently verifiable predecessor continuity.
+- **SC-017**: Poll duplicate response, unauthorized territorial access and
+  post-close mutation tests are rejected; discovery can be replayed from
+  committed inputs and results expose the actual denominator.
+- **SC-018**: All P0–P5 readiness gates in the implementation plan pass with
+  linked GitHub Actions evidence before public pilot admission.
 
 ## Assumptions
 
