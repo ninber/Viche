@@ -68,3 +68,10 @@ to planning
 - [ ] Ratify classification, voter scope, ballot/outcome rules, quorum,
   thresholds, review duration, appeals and emergency continuity.
 - [ ] Verify privacy and independently verifiable results; execute SC-022–023.
+
+## Member signature and cryptographic audit
+- [x] QES-bound agreement, key possession, scope and distinct signature roles specified.
+- [x] Revocation, recovery, privacy and residual theft risk documented.
+- [ ] Confirm jurisdiction legal agreement and provider fixtures; approve crypto profile.
+- [ ] Implement and test SC-024–026; independent security review and operations rehearsal.
+- [ ] Enforce repository comment-language review and CI checks.

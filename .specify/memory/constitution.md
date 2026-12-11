@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 -> 1.3.0 (proposed consolidated amendment; effective upon formal ratification)
+Version change: 1.0.0 -> 1.4.0 (proposed consolidated amendment; effective upon formal ratification)
 Modified principles: II extended; new VI on software provenance and independent trust
 Added sections: Operating Constraints; Spec-Driven Workflow and Quality Gates
 Removed sections: none
@@ -145,6 +145,27 @@ compensating rollback MUST preserve independently witnessed history and
 ballot privacy. Critical classification and review rules MUST themselves
 be protected from bypass through reclassification or bundled amendments.
 
+### IX. Member-Bound Internal Electronic Signatures
+Verified membership MUST be rooted in a membership application and
+agreement signed using a qualified electronic signature (QES/КЕП) or an
+approved jurisdiction-specific legal equivalent. The agreement MUST bind
+the member's independently generated public key (or authenticated
+registration commitment), organization identity, authorized internal
+purposes, policy/terms version and revocation/dispute rules. Verify QES
+and proof of possession of the internal private key before activating
+membership credential; retain original signed evidence privately.
+The organization must validly accept the agreement. Never collect,
+derive from or retain the external QES private key. Internal credentials
+are scoped, revocable and time-limited, not QES or unrestricted powers
+of attorney; use external QES wherever law or approved policy requires.
+Observers/low-risk accounts are not equivalent to verified members.
+Every attributable authoritative operation MUST verify the member's
+credential, exact signed intent, current authorization, replay protection
+and applicable mandate. Confidential ballots use privacy-preserving
+eligibility and tally proofs rather than public identity-choice signatures.
+Key theft remains harmful within its scope; recovery, revocation and
+disputed history MUST be explicit. No server-only impersonation.
+
 ## Operating Constraints
 
 Viche MUST be API-first and protocol-first. User interfaces, messenger bots,
@@ -191,6 +212,11 @@ traceability, and place trust, privacy, and abuse-prevention work before feature
 polish. If a plan violates a constitutional gate, the violation MUST be recorded
 with a simpler alternative and an explicit reason.
 
+Development comments, docstrings, TODOs and repository collaboration
+comments MUST be Ukrainian or English; enforce through code review and
+appropriate CI checks. Existing legal originals, third-party text and
+multilingual participant content are not silently altered.
+
 ## Governance
 
 This constitution supersedes conflicting product, architecture, and task-level
@@ -207,6 +233,6 @@ Every new feature spec and implementation plan MUST include a constitution check
 Reviewers MUST block work that violates the constitution unless the plan records
 an approved exception, a mitigation, and a follow-up governance decision.
 
-**Version**: 1.3.0 (proposed consolidated amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
+**Version**: 1.4.0 (proposed consolidated amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
 
 This repository amendment records the project owner's technical requirement; it is not itself a legal board resolution or a production trust-root authorization.

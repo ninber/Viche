@@ -349,3 +349,24 @@ confidential ballot and production-equivalent replacement sortition
 integrated at P2/P3; end-to-end and ratification at P5. No dependency on
 ordinary poll UI or post-pilot federation. See
 [critical-change-community-review.md](./contracts/critical-change-community-review.md).
+
+### Cryptographic completeness and member signing (2026-12-11)
+Static audit [cryptographic-coverage-audit.md](../../docs/security/cryptographic-coverage-audit.md)
+identifies implementation blockers and maps all trust domains to existing and
+new tasks. Signed membership agreement and member-controlled scoped credential
+are required for verified members, with lower-assurance observer/account modes
+preserved. Use separate authentication, member action proof, mandate grant,
+organization issuance, release, witness and external legal signature roles.
+Do not build a national CA or mandate hardware attestation. Prefer signed
+credential registry and established cryptographic libraries/protocols;
+WebAuthn is a candidate for challenge-bound user intent, not automatically
+a general-purpose legal document signature. Ukrainian QES provider/algorithm
+compatibility and legal form must be validated before public pilot.
+T145–T148 P1: profile, enrollment, lifecycle and signed-action verification;
+T149 P2/P3 privacy-preserving ballot design/integration; T150–T151 P1–P5
+cross-domain negative tests and security operations; T152 P0 language policy
+checks. T123 external signature adapter has an enrollment-critical subset:
+implement QES enrollment validation in P1 (T146), not wait for P3; expand
+document/correspondence formats in T123. T140/144 integrate new checks.
+Layered signing R-ORIGIN-05 remains research, not additional mandatory
+architecture. See [member-signature-contract.md](./contracts/member-signature-contract.md).

@@ -69,3 +69,16 @@ expiry / early termination and new sortition / abstain), with equivalent
 Ukrainian wording in the critical review contract. No default selected answer,
 no inferred recall from unfamiliarity/abstention, no mandate extension.
 R-GOV-02 updated; 144 tasks, 52 FR, 23 SC unchanged. No tests or implementation.
+
+## Cryptographic completeness audit and member signature direction (2026-12-11)
+Static code and planning audit at 1a9d632; findings in
+docs/security/cryptographic-coverage-audit.md. Threat model expanded from
+placeholder. Added member-signature contract, FR-053–056, SC-024–026,
+T145–152, R-CRYPTO-01 and proposed constitution 1.4.0. Verified membership
+requires QES-bound scoped internal credential; observer accounts remain.
+Mandatory Ukrainian/English repository comment rule; participant language
+policy unchanged. 152 tasks, 56 FR, 26 SC expected, all implementation
+additions unchecked. Legal form, provider/algorithm compatibility, ballot
+protocol, key/recovery policy and independent custody require approval and
+test evidence. No source code, crypto tests, penetration testing or
+formal legal/security certification performed. Existing PR remains planning.

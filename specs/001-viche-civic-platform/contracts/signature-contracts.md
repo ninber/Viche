@@ -122,3 +122,11 @@ Public proof bundles containing signature material must distinguish:
 
 Public proof bundles must not expose private key material, raw identity-provider
 payloads, sealed personal data, or confidential moderation facts.
+
+## Internal member signatures versus platform attestations
+A QES-signed membership agreement binds the member's own internal public key
+and permitted uses; member-signed actions are not the same as server-created
+internal signature attestations of external evidence. Verify proof of
+possession, original QES, legal acceptance and current scoped credential
+before action. Never treat internal signature as QES or import external
+private key. See [member-signature-contract.md](./member-signature-contract.md).

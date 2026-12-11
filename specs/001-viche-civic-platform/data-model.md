@@ -426,3 +426,24 @@ Derived read models must not become sources of truth.
   independently verifiable tally, approved/rejected/inconclusive and
   confidence/recall disposition, independent receipt, appeal and activation/
   replacement/compensation references.
+
+## Member-signature and cryptographic profile entities (FR-053–056)
+- MembershipSignatureAgreement: organization/member reference, signed original
+  and QES validation report commitment, key registration digest, exact terms,
+  allowed internal uses, jurisdiction, acceptance evidence and timestamps.
+- EnrollmentChallenge: node/organization, agreement and public-key digest,
+  single-use random challenge, expiry and proof of possession.
+- MemberPublicKey: member private-reference, device/credential ID, algorithm
+  and canonical public key, scope, registered/expired/revoked time.
+- InternalCredential: issuer, node/audience, member pseudonymous identifier,
+  public key, agreement reference, scope, assurance, validity, status and
+  key-registry proof; never private key.
+- CredentialStatusEvent: activation/suspension/revocation/rotation/expiry,
+  effective time, reason, evidence and witnessed checkpoint.
+- SignedActionIntent: version/domain, node, action/target, canonical content
+  digest, actor/credential, role/mandate, policy digest, nonce, expiry and
+  signature; confidential ballot uses distinct privacy-safe envelope.
+- CredentialRecoveryCase: verified claimant, old/new key commitments,
+  proof, revocation, disputed interval, notification and resolution.
+- CryptoProfile/KeyRegistry: algorithms/encodings, purpose, authorized issuer,
+  trust anchor, validity, status, rotation and transition evidence.

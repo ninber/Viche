@@ -171,3 +171,15 @@ approval/confidence outcomes apply explicitly approved policy only; no
 implicit outcome rule. Simulate already applied unsafe change and record
 compensating rollback, preserving old journal. Verify confidential ballot
 and public aggregate proof. Test separate evidence-based compromise path.
+
+## Internal signature acceptance (future)
+Generate independent synthetic member key on device, issue single-use
+challenge, sign exact membership agreement/key commitment with synthetic QES
+fixture, validate trust/time/status and proof of possession, record both-party
+acceptance, activate scoped credential. Reject invalid QES, different key,
+duplicate identity, wrong node, expired nonce and unauthorized rebind.
+Sign exact action intent and verify role/mandate/current status at atomic
+execution; reject content mutation and replay. Suspend lost credential,
+recover via fresh QES binding, mark disputed interval, preserve old proof.
+Exercise secret ballot without voter-choice links, encrypted restore and
+independent negative verifier. No real QES private keys in CI.

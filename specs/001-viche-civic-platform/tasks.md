@@ -531,3 +531,21 @@ P1; no real participants or authoritative review before formal ratification.
 FR-051→T141–142,T144; FR-052→T142–144; SC-022→T141–142,T144;
 SC-023→T143–144. T130/T131 must include formal review policy and proof
 of readiness. T140 verifies synthetic activation-gate integration at P1.
+
+## Cryptographic completeness and member credentials (owner direction 2026-12-11)
+All unchecked. T145–148 are P1 dependencies for identity and signed actions;
+T146 pulls enrollment QES validation forward from T123. T149 integrated P2/P3,
+T150–151 verified through P5. T152 is P0.
+- [ ] T145 [US8] Inventory cryptographic key roles, threat boundaries, canonical serialization, profile/version/algorithm allowlists, nonce/time/revocation and independent verifier fixtures; define protected key registry and rotation per docs/security/cryptographic-coverage-audit.md (FR-056, SC-026)
+- [ ] T146 [US2] Implement QES-bound membership agreement enrollment with qualified provider validation and original evidence, bilateral acceptance, unique identity, challenge and member-generated public-key possession; jurisdiction fixtures and privacy tests in services/api and packages/verifier (FR-053, SC-024)
+- [ ] T147 [US2] Implement scoped member credential registry, per-device keys, expiry, status/rotation, suspension, revocation, QES-bound recovery and disputed intervals; test stolen key/session, lost device, admin substitution, historical proofs (FR-054, SC-025)
+- [ ] T148 [US8] Implement signed intent envelope and independent validation of exact action, domain, role, mandate, policy, target, nonce/expiry and atomic replay consumption; require explicit user confirmation; integrate with T103,T110,T112 (FR-055, SC-025)
+- [ ] T149 [US8] Select and test private unique eligibility and independently verifiable tally protocol for binding community review and panel ballots; no public identity-choice link, no server-manufactured ballot; integrate T122,T143 (FR-055, SC-025)
+- [ ] T150 [US8] Implement crypto profile conformance and negative fixtures across language runtimes and domains, supply-chain/role confusion, replay, time/revocation, signer and witness fault scenarios; evidence in protected Actions (FR-056, SC-026)
+- [ ] T151 [US8] Verify encrypted data/backup, TLS, secrets isolation, restore/rotation, incident/disclosure operations, federation trust/replay before activation and independent external security review; record residual risks and approval (FR-056, SC-026)
+- [ ] T152 [P] Enforce Ukrainian/English-only new/changed repository comments and docstrings, workflow comments and review/issue/PR prose via AGENTS, CI flagging unambiguous violations and mandatory review for ambiguous cases; preserve evidence/fixtures and participant content (Constitution Operating Constraints).
+FR-053→T146; FR-054→T147; FR-055→T148–149; FR-056→T145,T150–151.
+SC-024→T146; SC-025→T147–149; SC-026→T145,T150–151,T128–131.
+T102–103 depend on T146–148 for verified authority; T123 document-signature
+expansion is later, not an enrollment blocker. T152 is review tooling,
+not a claim of perfect automatic language classification.

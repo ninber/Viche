@@ -479,6 +479,31 @@ stratified sample with correct denominators and one eligible response per poll.
   quorum, thresholds, duration and emergency exceptions remain proposals
   until ratified.
 
+- **FR-053**: Activate verified membership only after validating the
+  original QES-signed membership application and internal electronic
+  signature agreement (approved jurisdiction equivalent permitted),
+  organization acceptance, unique eligible identity and binding to a
+  member-controlled internal public key with proof of possession.
+  Low-risk anonymous/account modes do not confer membership authority.
+- **FR-054**: Provide scoped internal member credential issuance, expiry,
+  per-device binding, rotation, immediate suspension/revocation, lost-device
+  recovery and evidence-based dispute handling. Never collect QES private
+  keys or permit unilateral admin re-binding; new/recovered keys require
+  fresh QES binding or separately approved equivalent evidence at the
+  same assurance. Preserve historical validity and disputed intervals.
+- **FR-055**: Verify canonical action intent, domain/node/purpose, credential,
+  nonce/action ID, validity, current role/mandate, policy and exact target
+  content at execution time; reject replay and cross-domain misuse.
+  Authenticate separately from action approval. Confidential ballots
+  use private scoped eligibility and verifiable tally, not publicly linkable
+  member signatures. External legal signatures and platform attestations
+  remain distinct; use QES as legally/policy required.
+- **FR-056**: Maintain versioned cryptographic inventory and security
+  profiles (algorithm allowlists, encoding, key roles and lifecycles,
+  trust anchors, revocation/freshness, encryption, secure transport,
+  independent proofs, incident and migration procedures). Require independent
+  negative tests and threat-model coverage before official pilot.
+
 ### Key Entities *(include if feature involves data)*
 
 - **Member**: A participant profile with consent state, language preferences,
@@ -608,6 +633,20 @@ See [data-model.md](./data-model.md).
   invalid electorate, ballot disclosure, manipulated tally and unapproved
   early closure fail.
 
+- **SC-024**: Enrollment tests reject invalid/revoked or indeterminate QES,
+  identity duplication, changed agreement/public key, missing possession,
+  wrong organization, replay and unaccepted agreement; legitimate member
+  receives only a scoped internal credential, no external private key.
+- **SC-025**: Action/recovery tests reject stolen-session-only approval,
+  wrong domain/purpose/role/mandate, altered content, replay, expired/revoked
+  key, unauthorized rebind and cross-node reuse; legitimate recovery
+  preserves historical evidence and marks disputed interval. Confidential
+  ballot proof never exposes voter-choice link.
+- **SC-026**: Security readiness evidence covers the threat/control matrix,
+  cross-implementation canonicalization, key compromise and rotation,
+  encrypted backup/restore, privacy, proof verification and negative
+  supply-chain/federation cases. No unresolved critical/high pilot blockers.
+
 ## Assumptions
 
 - Viche is an NGO-operated civic platform rooted in Ukraine and designed for
@@ -636,3 +675,10 @@ See [data-model.md](./data-model.md).
   `packages/verifier`, `infra`, and operational/security docs.
 - Future implementation tasks should extend the existing monorepo layout rather
   than creating a parallel application structure.
+
+Membership credential entities: MembershipSignatureAgreement, EnrollmentChallenge,
+MemberPublicKey, InternalCredential, CredentialStatusEvent, SignedActionIntent,
+CredentialRecoveryCase, CryptoProfile and KeyRegistry. See [data-model.md](./data-model.md)
+and [member-signature-contract.md](./contracts/member-signature-contract.md).
+FR-053–055 refine progressive assurance; they do not convert anonymous observers
+or BankID-only accounts into QES-bound verified members.

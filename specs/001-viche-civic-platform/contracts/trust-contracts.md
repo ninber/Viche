@@ -168,3 +168,12 @@ mandate recall/replacement and activation or compensating rollback. Public
 proof must not expose voter identity/choice links; independent verifier
 checks exact prior policy and proposal before activation. See
 [critical-change-community-review.md](./critical-change-community-review.md).
+
+## Member credential and action proof extension
+Proof-producing events include enrollment agreement acceptance, public-key
+binding, credential activation/suspension/revocation/rotation/recovery,
+attributable signed intent and dispute outcome. Verify current membership,
+credential and mandate independently; store original QES/identity evidence
+in private vault; public proof only minimal commitments. Confidential ballots
+must never publish a voter-linked signed plaintext choice. See
+[member-signature-contract.md](./member-signature-contract.md).

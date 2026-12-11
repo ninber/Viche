@@ -334,3 +334,13 @@ opportunity to establish interpersonal trust. Test comprehension and neutral
 presentation, distinct abstention/nonparticipation and no preselected choice.
 The proposed Ukrainian wording is in the critical review contract. Ballot
 structure, recall threshold and mixed-outcome policy remain unratified.
+
+## R-CRYPTO-01: Member credential and protocol conformance
+Evaluate WebAuthn challenge-bound intent vs dedicated member-controlled
+signing key, signed registry vs scoped certificate format, Ed25519 and
+P-256 support, canonical JSON/COSE profile, device recovery/expiry, Ukrainian
+QES/DSTU/provider fixtures and validation status at trusted signing time.
+Do not mandate hardware attestation or build a new national CA. Validate
+privacy-preserving ballot eligibility/tally and revocation races, cross-role
+and cross-node replay. Prototype only via protected GitHub Actions; record
+ADR and independent evidence before choosing final protocol.
