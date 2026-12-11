@@ -96,3 +96,10 @@ external validation of procedure, authorization and journal continuity remains
 mandatory. Report check scope and residual assurance limits.
 See [governance-integrity-recovery.md](./governance-integrity-recovery.md) for
 threshold, schedules, compromise recovery and compensating rollback.
+
+## Research candidate: layered signing
+R-ORIGIN-05 explores decomposing the existing release/activation manifest into
+independently signed core, integration and organization domains. This is not yet
+a normative contract change. See [research proposal](../research/layered-signing-domains.md).
+Existing source authorization, qualified governance, software integrity checks,
+independent issuance and witness rules remain in force.

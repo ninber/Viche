@@ -43,3 +43,12 @@ SC-019–021 and P1 T135–140; all unchecked. Conservative denominator (all eli
 board), schedule details, independent emergency decision/appeal authority and
 residual privileged-host risk are explicit design proposals pending approval.
 No new application code or tests executed; planning branch only.
+
+## Research candidate R-ORIGIN-05 (2026-12-11)
+Owner suggested manufacturer/integrator/customer signature domains. Added
+research proposal with layer boundaries, scoped keys, signed manifests,
+fingerprint composition, compromise/update/recovery cases, and synthetic
+experiment plan. No change to approved execution order, 140 tasks, 50 FR or 21 SC.
+No source implementation, tests or benchmark run. Architectural adoption and
+role ownership await research and owner approval; T107 can evaluate alongside
+R-ORIGIN-01/02 before finalizing trust implementation.

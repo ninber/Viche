@@ -303,3 +303,12 @@ patching by privileged host. R-GOV-01: exercise exact rational vote arithmetic,
 quorum/denominator alternatives, amendment bypass, evidence-based independent
 emergency activation and majority-compromise recovery using synthetic boards.
 Formal ratification required for denominator and emergency authority.
+
+## R-ORIGIN-05: Layered manufacturer / integrator / organization signatures
+Owner proposes payment-terminal-inspired role-scoped signing. Investigate
+three independently verifiable manifest domains (core, application/integration,
+organization activation), separate civic issuance/witness keys, version
+compatibility, authorized transitions and non-substitutability. See
+[layered-signing-domains.md](./research/layered-signing-domains.md) for hypotheses,
+negative fixtures, tradeoffs and approval gate. Research only; do not replace
+the approved implementation baseline or require hardware attestation.
