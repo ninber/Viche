@@ -28,6 +28,20 @@ When editing duplicated documents:
 - Do not silently delete duplicate-language files.
 - If a translation is intentionally partial or outdated, mark that explicitly in the file.
 
+### Mandatory comment language
+All human-authored source-code comments, docstrings, TODO/FIXME notes,
+configuration/workflow comments and repository review/issue/PR comments
+MUST be in Ukrainian or English only. Do not introduce Russian or other
+languages into these comments. Translate existing noncompliant comments
+when touching them, without changing behavior. Preserve quoted external
+evidence, identifiers, protocol literals, translations, legal originals,
+test fixtures and third-party/generated content unchanged where required.
+This is a repository/development rule, not a restriction on civic users'
+multilingual submissions or existing historical source documents.
+Reviewers MUST reject noncompliant new/changed comments; automated checks
+can flag unambiguous violations, but ambiguous short/mixed text requires
+human review rather than pretending language detection is infallible.
+
 ## Product and Architecture Principles
 
 Follow the direction already established in the project notes:
