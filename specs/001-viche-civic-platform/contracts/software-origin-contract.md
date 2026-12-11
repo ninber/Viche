@@ -103,3 +103,11 @@ independently signed core, integration and organization domains. This is not yet
 a normative contract change. See [research proposal](../research/layered-signing-domains.md).
 Existing source authorization, qualified governance, software integrity checks,
 independent issuance and witness rules remain in force.
+
+## Critical activation gate
+For changes classified critical under the prior policy, qualified governance
+decision alone is insufficient: validate independently witnessed valid
+community review authorization for the exact proposal digest and predecessor
+epoch before accepting activation. Reject missing, inconclusive, rejected
+or superseded proof and attempted review-policy bypass. See
+[critical-change-community-review.md](./critical-change-community-review.md).

@@ -312,3 +312,17 @@ compatibility, authorized transitions and non-substitutability. See
 [layered-signing-domains.md](./research/layered-signing-domains.md) for hypotheses,
 negative fixtures, tradeoffs and approval gate. Research only; do not replace
 the approved implementation baseline or require hardware attestation.
+
+## R-GOV-02: Critical change ratification and confidence review
+Evaluate joint ballot versus two separate questions (change approval and
+confidence), thresholds/denominators, turnout, inconclusive handling,
+review duration, concurrent proposals, neutral information, anonymous
+eligibility and independently verifiable tally. Compare synthetic cases
+where participants reject change but retain board, approve change but
+recall board, or reject both; define whether activation waits for a
+replacement board in mixed outcomes. Owner approval required before
+normative choice. Evaluate abuse by suppression, denominator manipulation,
+reclassification, bundling, repeated votes, replay, outage and turnout
+attrition. No political campaigning, government election or targeting.
+See [critical-change-community-review.md](./contracts/critical-change-community-review.md).
+Use protected GitHub Actions synthetic tests; no production participant data.

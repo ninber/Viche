@@ -244,6 +244,14 @@ is labeled as a different node, not condemned as invalid software.
    and review system changes for explicit compensating rollback. Preserve the
    journal, old proofs and incident records; an allegation alone is insufficient.
 
+9. Given a qualified board decision affecting a critical protected parameter,
+   the system initiates an internal organization-wide ratification/confidence
+   review under pre-change rules. Valid review outcome authorizes or rejects
+   the proposed change and can revoke board mandates; no valid approval
+   means no activation. A no-confidence result initiates replacement
+   sortition, not a finding of technical compromise or personal misconduct.
+   All proofs remain independently verifiable.
+
 ### User Story 9 - Discover and Participate in Civic Polls (Priority: P1)
 As a member, I can create or join a lawful territorial civic question, see
 similar problems grouped without silently merging distinct alternatives, and
@@ -454,6 +462,23 @@ stratified sample with correct denominators and one eligible response per poll.
   Unverified allegations are not sufficient; if independent authorization is
   unavailable, suspend rather than fabricate continuity.
 
+- **FR-051**: Define versioned critical-parameter classification and
+  automatically initiate an organization-wide internal member review after
+  qualified board approval of a classified critical change. Freeze exact
+  proposal, pre-change rules, eligibility and applicable thresholds; prevent
+  suppression, reclassification, splitting or bypass by the affected board.
+  Critical classification/review policy is itself critically protected.
+- **FR-052**: A valid community review result can authorize or reject the
+  exact critical change and revoke board mandates as defined by ratified
+  procedure. Provide neutral change comparison, arguments, eligibility,
+  privacy-preserving unique votes, independently replayable tally/proof,
+  appeal and replacement sortition. Pending or inconclusive result never
+  activates the proposal. Use compensating rollback when needed; preserve
+  witnessed journal and original legal signatures. Distinguish internal
+  no-confidence from evidence-confirmed compromise. Ballot structure,
+  quorum, thresholds, duration and emergency exceptions remain proposals
+  until ratified.
+
 ### Key Entities *(include if feature involves data)*
 
 - **Member**: A participant profile with consent state, language preferences,
@@ -506,7 +531,9 @@ Build Provenance, Deployment Evidence, Policy Manifest, Trust Epoch,
 Governance Decision, Signing Authority, Witnessed Checkpoint, Trust Incident,
 Artifact Origin Proof, Poll Version, Eligible Response, Discovery Batch,
 Exposure Aggregate, Officeholder Credential, Governance Vote Snapshot,
-Protected Threshold Policy, Integrity Check Policy/Run and Recovery Case.
+Protected Threshold Policy, Integrity Check Policy/Run, Recovery Case,
+Critical Change Proposal, Community Review Policy, Community Review Case,
+Eligible Member Snapshot, Confidential Ballot and Review Outcome Proof.
 See [data-model.md](./data-model.md).
 
 ## Success Criteria *(mandatory)*
@@ -568,6 +595,18 @@ See [data-model.md](./data-model.md).
   revocation, independent replacement draw and authorized compensating rollback
   without losing any previously witnessed history; false allegations cannot
   trigger automatic dismissal.
+
+- **SC-022**: Every classified critical proposal triggers exactly one
+  independently discoverable review under previous policy; attempts to
+  suppress it, mutate proposal/electorate or activate pending, rejected,
+  invalid or inconclusive decisions fail. A change to its own review
+  rules follows existing critical review.
+- **SC-023**: Synthetic valid ratification/rejection/no-confidence outcomes
+  independently verify; authorized activation binds new epoch, rejection
+  preserves old rules, recall triggers replacement sortition, and any
+  compensating rollback preserves all witnessed history. Duplicate votes,
+  invalid electorate, ballot disclosure, manipulated tally and unapproved
+  early closure fail.
 
 ## Assumptions
 

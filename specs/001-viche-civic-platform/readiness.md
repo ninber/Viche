@@ -52,3 +52,12 @@ experiment plan. No change to approved execution order, 140 tasks, 50 FR or 21 S
 No source implementation, tests or benchmark run. Architectural adoption and
 role ownership await research and owner approval; T107 can evaluate alongside
 R-ORIGIN-01/02 before finalizing trust implementation.
+
+## Owner clarification: critical change community review (2026-12-11)
+Added internal organization-wide ratification/confidence mechanism triggered
+by qualified critical board changes. FR-051–052, SC-022–023, T141–144,
+proposed constitution 1.3.0, critical review contract and R-GOV-02.
+Staged activation, critical registry examples, ballot separation, threshold,
+electorate, turnout and mixed outcomes require formal approval; no numeric
+community threshold adopted. No-confidence distinct from confirmed compromise.
+140 prior tasks retained; now 144 total. No source code/tests or ratification.

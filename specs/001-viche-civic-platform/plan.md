@@ -321,3 +321,30 @@ Authorized rollback to a known good build is a new epoch, not replay of an
 old authorization. Preserve civic outputs and flag affected ones pending review;
 do not automatically erase or retroactively invalidate external legal signatures.
 See [governance-integrity-recovery.md](./contracts/governance-integrity-recovery.md).
+
+### Internal community review of critical changes
+Owner requires an internal global trust poll when board changes critical
+protected parameters; outcome can accept/reject changes and revoke mandates.
+Keep ordinary issue-discovery polls separate: this is a binding internal
+governance process, not a public opinion sample or a government election.
+Proposed classification: ordinary operational, protected board-qualified,
+critical board-qualified plus community review. Critical examples:
+mandate/board formation/recall, protected approval thresholds, member-review
+rules, trust-source/root/issuance authority, journal verification and
+emergency recovery. Final registry and thresholds require ratification.
+Proposed default: stage critical changes without activation until review
+validly ratifies them. Do not lower rules through reclassification or apply
+new rules to their own approval. Record old/new digest and decision, freeze
+electorate and policy, publish neutral comparison and independently
+verifiable outcome. Use separate approval and confidence questions as a
+candidate, not enacted outcome rule. Inconclusive result retains prior
+rules and does not automatically dismiss board. Confirmed compromise
+procedure remains separate; no-confidence does not require evidence of
+compromise. Urgent suspension under prior emergency policy does not
+authorize permanent critical changes.
+T141–T144 belong to trust design and implementation: classification,
+state machine and synthetic review proof at P1; actual verified membership,
+confidential ballot and production-equivalent replacement sortition
+integrated at P2/P3; end-to-end and ratification at P5. No dependency on
+ordinary poll UI or post-pilot federation. See
+[critical-change-community-review.md](./contracts/critical-change-community-review.md).

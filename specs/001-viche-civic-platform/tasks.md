@@ -504,3 +504,30 @@ FR-050→T139–140; SC-019→T135,T140; SC-020→T136,T138,T140;
 SC-021→T139–140,T127,T128,T130–131. T130 includes ratification of
 denominator/quorum, emergency authority, schedule and residual software-only
 trust risks; no production authority before approval.
+
+## Critical-change community review refinement (owner direction 2026-12-11)
+These are trust-critical requirements, not P6 expansion. T141–T142 begin in
+P1 alongside T135/T139; T143 completes P2/P3 integration with identity and
+sortition; T144 is mandatory for P5 release. Synthetic fixtures suffice for
+P1; no real participants or authoritative review before formal ratification.
+- [ ] T141 [US8] Define protected critical registry, classification/diff,
+  prior-policy approval and review trigger, amendment/bundling/partition
+  bypass tests; draft neutral review policy and obtain approval of exact
+  thresholds/electorate/outcome rules before real operation (FR-045, FR-047, FR-051, SC-022)
+- [ ] T142 [US8] Implement immutable staged critical proposal, automatic
+  review creation, external notification/witness, activation gate, stale/
+  conflicting/inconclusive handling and independent verifier; synthetic
+  proof tests and no unauthorized activation in services/api and packages/verifier
+  (FR-035–041, FR-051–052, SC-022)
+- [ ] T143 [US8] Implement privacy-preserving internal eligible-member
+  snapshot, unique confidential ballots, neutral proposal display, verifiable
+  tally, appeals, confidence/recall outcome and replacement sortition;
+  integrate with T102–105, T118–122, T139; reject ordinary poll substitution
+  (FR-051–052, SC-023)
+- [ ] T144 [US8] Rehearse approval, rejection, recall, inconclusive review,
+  suppressed trigger, outage, tampered tally, prior-rule bypass, concurrent
+  proposals and compensating rollback through protected GitHub Actions;
+  publish evidence and ratified review policy before P5 (SC-022–023).
+FR-051→T141–142,T144; FR-052→T142–144; SC-022→T141–142,T144;
+SC-023→T143–144. T130/T131 must include formal review policy and proof
+of readiness. T140 verifies synthetic activation-gate integration at P1.

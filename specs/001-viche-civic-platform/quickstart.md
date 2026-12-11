@@ -157,3 +157,17 @@ majority compromise (revoke board mandates, fresh draw, suspend unsafe changes,
 authorized compensating rollback with new epoch, original journal untouched);
 if no authorized emergency authority, fail closed. Verify old checkpoints and
 new recovery record using independent verifier.
+
+## Critical change community review acceptance (future)
+Create signed qualified board proposal changing protected threshold; use
+prior 3/4 amendment guard and verify automatic review, old policy still
+active, immutable proposal and independently witnessed case. Attempt direct
+activation, reclassification, changing voter eligibility or review rules
+during vote, duplicate ballots and altered tally; reject. Simulate valid
+ratification (new authorized epoch), rejection (old configuration remains),
+no-confidence (revoke mandates and replacement draw), insufficient turnout/
+unavailable proof (no activation and no automatic recall). For mixed
+approval/confidence outcomes apply explicitly approved policy only; no
+implicit outcome rule. Simulate already applied unsafe change and record
+compensating rollback, preserving old journal. Verify confidential ballot
+and public aggregate proof. Test separate evidence-based compromise path.

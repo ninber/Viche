@@ -405,3 +405,24 @@ Derived read models must not become sources of truth.
   affected mandates/epochs/actions, emergency suspension and revocation records,
   last trusted policy, replacement sortition proof, compensating rollback
   authorization, appeals and closure checkpoint.
+
+## Critical community review entities (FR-051–052)
+- CriticalParameterRegistry: version, protected parameter identifiers,
+  classification rules, semantic dependency mapping, prior policy digest,
+  governance and community approval reference.
+- CriticalChangeProposal: immutable canonical diff, old/new manifest/policy
+  digest, rationale, board signed tally, scope, predecessor epoch and state.
+- CommunityReviewPolicy: eligible member definition, snapshot rule, trigger,
+  ballot/outcome rules, quorum/thresholds, review period, appeal, privacy,
+  concurrent-change and emergency constraints; previous policy reference.
+- CommunityReviewCase: proposal hash, policy and frozen electorate commitment,
+  lifecycle dates, neutral comparison, witness notification, result and dispute.
+- EligibleMemberSnapshot: unique eligibility commitments, count and exclusions
+  under prior policy; no public identity roster.
+- ConfidentialBallot: case/question-specific eligibility proof, scoped
+  uniqueness marker, encrypted or otherwise privacy-protected vote evidence;
+  no public voter-choice mapping.
+- ReviewOutcomeProof: aggregate counts/denominators, validity/quorum,
+  independently verifiable tally, approved/rejected/inconclusive and
+  confidence/recall disposition, independent receipt, appeal and activation/
+  replacement/compensation references.

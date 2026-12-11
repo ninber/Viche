@@ -93,3 +93,10 @@ distribution and run daily/pre-board-meeting software integrity checks.
 Confirmed majority compromise invokes pre-authorized independent recovery,
 mandate revocation and replacement sortition; rollback is a new journal event.
 T135–T140 are P1 blocking tasks; consult governance-integrity-recovery contract.
+
+Critical protected changes require internal community review under prior
+policy, with automatic trigger and independently verified activation proof.
+T141–T144 are trust-critical; see critical-change-community-review contract.
+Do not conflate ordinary public polls or internal no-confidence with
+government elections or proof of compromise. Unratified thresholds remain
+design research; no critical activation on pending/inconclusive result.

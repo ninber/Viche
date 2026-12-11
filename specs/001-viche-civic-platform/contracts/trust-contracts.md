@@ -160,3 +160,11 @@ recovery closure. Each proof references prior policy, authority and checkpoint.
 Use [governance-integrity-recovery.md](./governance-integrity-recovery.md).
 Check proofs attest observed software evidence, not uninterrupted runtime
 integrity. Never accept board action based on expired or failed required check.
+
+## Community review proof extension
+Audit qualified critical proposal and old/new digest, review trigger,
+snapshot and policy commitment, aggregate verifiable outcome, appeal,
+mandate recall/replacement and activation or compensating rollback. Public
+proof must not expose voter identity/choice links; independent verifier
+checks exact prior policy and proposal before activation. See
+[critical-change-community-review.md](./critical-change-community-review.md).

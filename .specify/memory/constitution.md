@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 -> 1.2.0 (proposed consolidated amendment; effective upon formal ratification)
+Version change: 1.0.0 -> 1.3.0 (proposed consolidated amendment; effective upon formal ratification)
 Modified principles: II extended; new VI on software provenance and independent trust
 Added sections: Operating Constraints; Spec-Driven Workflow and Quality Gates
 Removed sections: none
@@ -125,6 +125,26 @@ records and independently witnessed checkpoints. An allegation alone MUST NOT
 revoke mandates; define independently authorized evidence/appeal and emergency
 recovery authority in advance, outside the potentially compromised majority.
 
+### VIII. Community Review of Critical Governance Decisions
+Critical changes to the internal governance or trust architecture of Viche
+MUST be subject to a pre-established, independently verifiable community
+ratification/confidence procedure. A qualified board approval is necessary
+but not sufficient for activation of a change classified as requiring
+community review. The system MUST initiate the review automatically under
+the previously ratified policy; the affected board cannot suppress it or
+change its rules for that decision. A valid outcome can authorize a change,
+reject it or revoke board mandates and initiate replacement sortition.
+No confidence decision is itself proof of criminal conduct or technical
+compromise. Scope is internal Viche membership and mandates only, not
+government elections or public office. Exact critical classification,
+electorate, turnout, approval/recall thresholds, ballot structure, timing,
+appeal and continuity arrangements require formal ratification. Pending,
+invalid or inconclusive outcomes MUST NOT silently authorize changes.
+All votes and outcome commitments, activation/rejection and any
+compensating rollback MUST preserve independently witnessed history and
+ballot privacy. Critical classification and review rules MUST themselves
+be protected from bypass through reclassification or bundled amendments.
+
 ## Operating Constraints
 
 Viche MUST be API-first and protocol-first. User interfaces, messenger bots,
@@ -187,6 +207,6 @@ Every new feature spec and implementation plan MUST include a constitution check
 Reviewers MUST block work that violates the constitution unless the plan records
 an approved exception, a mitigation, and a follow-up governance decision.
 
-**Version**: 1.2.0 (proposed consolidated amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
+**Version**: 1.3.0 (proposed consolidated amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
 
 This repository amendment records the project owner's technical requirement; it is not itself a legal board resolution or a production trust-root authorization.

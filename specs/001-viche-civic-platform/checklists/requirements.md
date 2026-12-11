@@ -60,3 +60,11 @@ to planning
 - [x] Daily/pre-meeting checks and majority-compromise recovery specified.
 - [ ] Ratify denominator, quorum, emergency independent authority and check policy.
 - [ ] Run benchmarks and all SC-019–021 acceptance tests.
+
+## Community review refinement
+- [x] Critical change review trigger, prior-policy guard, activation gate,
+  rejection/recall and history preservation specified.
+- [x] Distinguish ordinary polls, internal confidence and proven compromise.
+- [ ] Ratify classification, voter scope, ballot/outcome rules, quorum,
+  thresholds, review duration, appeals and emergency continuity.
+- [ ] Verify privacy and independently verifiable results; execute SC-022–023.

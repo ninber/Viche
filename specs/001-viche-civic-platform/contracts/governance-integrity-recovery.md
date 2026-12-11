@@ -70,3 +70,14 @@ evidence, record review/appeal, replacement and recovery in journal and
 external witnesses. If independent authority/quorum unavailable, suspend
 official operations and explicitly declare inability to establish continuity;
 never let app unilaterally dismiss a board or create trusted replacement.
+
+## Internal community ratification and confidence
+Critical protected changes require review according to the pre-ratified
+classification/review policy after qualified board approval. The board
+cannot disable review of its own proposal; the prior review rules govern.
+No-confidence recall is a separate lawful internal accountability path,
+not confirmation of compromise. Pending/inconclusive reviews cannot
+activate new critical rules; confirmed compromise can independently trigger
+suspension/recovery under existing authority. See
+[critical-change-community-review.md](./critical-change-community-review.md)
+for trigger, proposed outcomes and implementation constraints.
