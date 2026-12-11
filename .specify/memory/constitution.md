@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 -> 1.1.0 (proposed; effective upon formal ratification)
+Version change: 1.0.0 -> 1.2.0 (proposed consolidated amendment; effective upon formal ratification)
 Modified principles: II extended; new VI on software provenance and independent trust
 Added sections: Operating Constraints; Spec-Driven Workflow and Quality Gates
 Removed sections: none
@@ -94,6 +94,37 @@ evidence, not the impossibility of compromise or erasure before witnessing.
 Independent forks remain permitted; they MUST NOT silently inherit official
 node identity, trust keys or journal continuity.
 
+### VII. Qualified Governance and Recovery
+Protected governance decisions MUST use a configurable qualified approval
+fraction rather than a fixed number of signatures. Default approval is at
+least 3/4. A change to the protected threshold MUST satisfy both the current
+threshold and a 3/4 amendment floor under the prior policy; simple majority
+MUST NOT bypass this protection through changes to quorum, denominator,
+membership snapshot or amendment classification. Votes for and against,
+abstentions and nonparticipation are distinct, with verified unique mandates
+and signed tally proof. The exact denominator/quorum and membership rules
+require ratification; the conservative development default is all eligible
+members in a precommitted board snapshot.
+
+Official distribution MUST use compiled, signed release artifacts verified
+against the independently trusted original manifest and release key. Local
+compilation alone MUST NOT confer release authorization. Identical bytes of a
+genuine signed release may be verified against the original signature; a
+different unsigned artifact or unapproved fork cannot inherit that signature.
+Hardware/TPM attestation is not a requirement. Software checks MUST disclose
+that a fully privileged compromised host can falsify its own observations.
+
+The platform MUST perform scheduled integrity checks, including at least daily
+and before a scheduled board meeting, with superficial and full modes.
+A failed or stale required check MUST prevent authoritative decisions/issuance;
+check schedules and evidence are versioned policy. Exact timing is subject to
+measurement. Confirmed majority compromise MUST trigger mandate revocation,
+new verifiable sortition and review of affected system changes with possible
+authorized compensating rollback. Recovery MUST preserve all original journal
+records and independently witnessed checkpoints. An allegation alone MUST NOT
+revoke mandates; define independently authorized evidence/appeal and emergency
+recovery authority in advance, outside the potentially compromised majority.
+
 ## Operating Constraints
 
 Viche MUST be API-first and protocol-first. User interfaces, messenger bots,
@@ -121,9 +152,9 @@ project source documents.
 
 Implementation plans MUST pass these gates before tasks are generated:
 
-- Software-origin gate: plans define approved release provenance, runtime
-  assurance limits, independent signing, witnessed continuity and authorized
-  repository/key transitions.
+- Software-origin gate: plans define signed distribution, software integrity
+  check schedules, runtime assurance limits, independent signing, witnessed
+  continuity, qualified governance and authorized transitions/recovery.
 
 - Legal-scope gate: the feature remains civic, advisory, and non-electoral.
 - Trust gate: authoritative actions define audit records and verification paths.
@@ -156,6 +187,6 @@ Every new feature spec and implementation plan MUST include a constitution check
 Reviewers MUST block work that violates the constitution unless the plan records
 an approved exception, a mitigation, and a follow-up governance decision.
 
-**Version**: 1.1.0 (proposed amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
+**Version**: 1.2.0 (proposed consolidated amendment) | **Original ratification**: 2026-07-11 | **Proposed**: 2026-12-11
 
 This repository amendment records the project owner's technical requirement; it is not itself a legal board resolution or a production trust-root authorization.

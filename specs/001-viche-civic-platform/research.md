@@ -276,10 +276,12 @@ R-ORIGIN-01: Compare Sigstore/Cosign, SLSA provenance, in-toto attestations and
 TUF-style independent trust-root rotation; pin builder identity and digest.
 References: https://docs.sigstore.dev/cosign/verifying/verify/ ;
 https://slsa.dev/spec/ ; https://theupdateframework.io/ .
-R-ORIGIN-02: Compare isolated signer/HSM/remote signing, TPM measured boot,
-remote attestation and workload isolation. Evaluate root compromise, runtime
-TOCTOU, nonce/replay, independent verifier key release, availability and hardware
-on runner. No assurance claim beyond measurement and threat model.
+R-ORIGIN-02: Compare software-only independent verifier/signer, signed immutable
+compiled releases, process/file isolation, key separation and remote signing.
+Evaluate root compromise, TOCTOU, nonce/replay and availability. Mandatory
+hardware/TPM attestation is rejected by owner direction; no claim of live runtime
+integrity against host root. HSM for optional key custody is not a server
+attestation requirement.
 R-ORIGIN-03: Evaluate RFC 9162-style transparency consistency, external witnesses,
 quorum/equivocation, recovery and privacy; optional external public-chain
 anchoring only if it improves measured independent retention. Reference:
@@ -289,3 +291,15 @@ rotation under synthetic skewed distributions; define denominator, empty bands,
 overflow >50%, anti-spam, fairness over time, confidence limits and distinct
 issue clustering. Do not mistake self-selected responses for representation.
 Record design decision, benchmark, threat assumptions and rejected options in ADRs.
+
+R-ORIGIN-04: Benchmark superficial vs full checks using protected GitHub Actions,
+with synthetic journals at growing sizes and deliberately altered components.
+Measure wall time, CPU/RAM/IO, false acceptance/rejection, startup and pre-meeting
+latency, freshness, schedule failures and concurrent changes; compare full
+history verification and incremental proofs against independent anchors.
+Daily and pre-board checks required; choose full-check cadence and freshness
+from results. No claim that sampling or self-check detects arbitrary memory
+patching by privileged host. R-GOV-01: exercise exact rational vote arithmetic,
+quorum/denominator alternatives, amendment bypass, evidence-based independent
+emergency activation and majority-compromise recovery using synthetic boards.
+Formal ratification required for denominator and emergency authority.

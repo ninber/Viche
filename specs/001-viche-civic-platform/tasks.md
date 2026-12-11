@@ -429,11 +429,11 @@ implementation, tests, Actions evidence, documentation and convergence status.
 - [ ] T103 Enforce deny-by-default RBAC/ABAC, territorial scope, authenticated audit actors and policy enforcement on every write/read boundary; negative permission matrix (FR-003, FR-021, FR-045)
 - [ ] T104 Implement canonical event format, serialized journal head append, immutable DB permissions and signed commitments; test concurrent append and altered payload (FR-019–020, FR-040)
 - [ ] T105 Implement verifier recomputation, sequence, signature, Merkle inclusion/consistency, export, public-safe privacy and independent checkpoint tests in packages/verifier (FR-019–021, FR-040)
-- [ ] T106 Define governance decision and independent role/key custody/appeal/recovery model; prepare ratification package; use test threshold only until approved (FR-038–039, FR-045)
-- [ ] T107 Research and select release provenance and runtime assurance profiles (R-ORIGIN-01/02); record measured limitations, alternatives and ADR (FR-036–039)
+- [ ] T106 Define governance decision and independent role/key custody/appeal/recovery model; prepare ratification package; default 3/4 and protected amendment rule; use synthetic governance until formally approved (FR-038–039, FR-045)
+- [ ] T107 Research and select signed compiled release provenance and software-only integrity profiles (R-ORIGIN-01/02); record measured limitations, alternatives and ADR (FR-036–039)
 - [ ] T108 Implement signed release/policy manifests, immutable artifact digests, trusted repo/provider/builder identity and CI build attestations; negative provenance tests (FR-035–038)
 - [ ] T109 Implement node genesis, epoch/fingerprint and signed authorization/transition validation; test normal upgrade, unauthorized source, fork, authorized migration, rotation and rollback (FR-035, FR-038–041)
-- [ ] T110 Implement separately administered verifier/signer boundary, nonce/freshness runtime evidence and fail-closed authorization; no production signing keys on CI or app host (FR-036–039)
+- [ ] T110 Implement separately administered verifier/signer boundary, nonce/freshness software integrity evidence and fail-closed authorization; no production signing keys on CI or app host (FR-036–039)
 - [ ] T111 Implement independent witness/mirror monitoring, checkpoint quorum, continuity and incident/recovery; test conflicting histories, outage and stale backup (FR-039–041)
 - [ ] T112 Implement artifact envelope and independent verifier status dimensions; bind origin and journal proof, preserve externally signed originals; test all negative trust fixtures (FR-035–041, SC-014–016)
 
@@ -480,7 +480,7 @@ T089→T113–117; T090→T118–119; T091→T120; T092→T121–125;
 T093→T105,T112,T126; T094→T134; T095→T123–124;
 T096→T117,T124,T126; T097→T101,T117,T126,T132–134;
 T098→T101 and all implementation gate tests.
-FR-035–041→T104–112,T124,T130; FR-042–043→T113–117;
+FR-035–041→T104–112,T124,T130,T135–140; FR-042–043→T113–117;
 FR-044→T133; FR-045→T103,T106,T128,T130; FR-046→T099–101,T127–131.
 SC-014–016→T109–112,T124,T127,T130–131; SC-017→T114–117;
 SC-018→T127–131. Existing FR/SC traceability remains in earlier tasks.
@@ -488,3 +488,19 @@ SC-018→T127–131. Existing FR/SC traceability remains in earlier tasks.
 **Stop conditions**: only stop execution for unavailable external access,
 formal governance decision, real safety risk or failed gate without safe
 automated remedy. No real participant data or official signatures until P5.
+
+## P1 trust refinements (owner direction 2026-12-11)
+These tasks belong to P1 and must not be postponed until P6. T135 precedes
+T106/T109 integration; T136 precedes T108/T112; T137→T138 precedes T110/T112;
+T139 precedes T111/P3 release; T140 is required for P1 exit. Retain all prior IDs.
+- [ ] T135 [US8] Implement protected threshold policy and frozen board voter snapshot, signed unique votes, tally replay, exact rational comparisons, default 3/4, amendment guard max(current,3/4), test quorum/denominator/membership/classification bypass in services/api and packages/verifier (FR-038, FR-045, FR-047, SC-019)
+- [ ] T136 [US8] Implement signed compiled release distribution verification against original independent manifest and key, verify actual installed digests, reject unsigned/self-built altered artifacts; test identical signed copies, forged signatures and unauthorized repo in CI/verifier (FR-036, FR-048, SC-020)
+- [ ] T137 [US8] Benchmark superficial/full software integrity checks and schedule/freshness strategies via protected GitHub Actions; record runtime, resource impact, journal scaling and proposed policy in ADR (FR-049, R-ORIGIN-04)
+- [ ] T138 [US8] Implement check scheduler, startup/daily/pre-board-meeting gates, full check after updates and policy changes, signed results, external alert and fail-closed decision/issuance on stale/mismatch; fake-clock and missed-schedule tests (FR-037, FR-049, SC-020)
+- [ ] T139 [US8] Implement independent emergency incident authorization, majority-compromise mandate revocation, replacement sortition and compensating rollback/new epoch without history deletion; safe suspension if independent authority missing; test false allegation and complete synthetic recovery (FR-040, FR-045, FR-050, SC-021)
+- [ ] T140 [US8] Integrate independent verifier and signer with protected decision tally, original signed release, check freshness, recovery/rotation and witness chain; verify negative scenarios and publish gate evidence; repeat full board draw recovery at P3/P5 (SC-019–021)
+FR-047→T135,T140; FR-048→T136,T140; FR-049→T137–138,T140;
+FR-050→T139–140; SC-019→T135,T140; SC-020→T136,T138,T140;
+SC-021→T139–140,T127,T128,T130–131. T130 includes ratification of
+denominator/quorum, emergency authority, schedule and residual software-only
+trust risks; no production authority before approval.

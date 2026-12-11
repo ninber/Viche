@@ -141,3 +141,19 @@ tampered journal, duplicate response and backup rollback: authoritative issuance
 must fail. Rehearse authorized transition and verify old and new proof sets.
 Record Actions run links, metrics, negative outcomes and gate decision in
 [readiness.md](./readiness.md); never use actual participants before P5.
+
+## Protected board and signed-build acceptance (future)
+Using synthetic board of 20 eligible members, default 3/4: 15 yes passes,
+14 fails; abstentions and absences are reported separately under test
+denominator. With current threshold 9/10, 15 yes cannot lower it; 18 may if
+other requirements pass. Test duplicate signature and attempts to change
+denominator/quorum after snapshot or use simple-majority reclassification.
+Verify official signed compiled artifact; alter a byte or use unsigned local
+build and reject; verify identical copy with original signature. Fake clock:
+startup, daily and pre-meeting check required; failed/expired check blocks
+board decisions. Full check after update and independent incident evidence.
+Simulate unverified accusation (no mandate revocation), independently verified
+majority compromise (revoke board mandates, fresh draw, suspend unsafe changes,
+authorized compensating rollback with new epoch, original journal untouched);
+if no authorized emergency authority, fail closed. Verify old checkpoints and
+new recovery record using independent verifier.

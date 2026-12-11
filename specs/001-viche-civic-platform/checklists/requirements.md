@@ -53,3 +53,10 @@ to planning
 - [x] Explicit fork, approved migration, outage, revocation, rollback and recovery.
 - [ ] Independent authority, thresholds, trust profile and witness operators ratified.
 - [ ] Full implementation and security verification evidence collected.
+
+## Governance refinement
+- [x] Default protected 3/4, amendment guard max(current,3/4) specified.
+- [x] Original signed compiled build and software-only checks specified.
+- [x] Daily/pre-meeting checks and majority-compromise recovery specified.
+- [ ] Ratify denominator, quorum, emergency independent authority and check policy.
+- [ ] Run benchmarks and all SC-019–021 acceptance tests.

@@ -386,3 +386,22 @@ Derived read models must not become sources of truth.
   privacy policy version, window and denominator provenance.
 - OfficeholderCredential: office and scope, authoritative verification source,
   term, expiry, revocation, verified public role separate from administration.
+
+## Protected governance and recovery entities (FR-047–050)
+- ProtectedThresholdPolicy: version, effective epoch, numerator/denominator
+  (default 3/4), amendment floor 3/4, prior policy commitment, signed approval.
+- BoardVoteSnapshot: proposal hash, frozen eligible mandate IDs and count,
+  denominator rule, quorum, exclusion rationale, previous policy and freeze time.
+- BoardVote: snapshot/proposal, unique eligible mandate, signed choice
+  for/against/abstain, timestamp, revocation/validity; absence is derived.
+- BoardTallyProof: snapshot/policy commitments, counts for/against/abstain/absent,
+  exact fraction, required fraction, quorum result and decision signature.
+- IntegrityCheckPolicy: mode/scope, schedule, pre-meeting gate, freshness,
+  allowed evidence sources and previous version.
+- IntegrityCheckRun: mode, trigger, times, observed digests/fingerprint,
+  manifest signature status, checkpoint, nonce, per-component results,
+  evidence commitment, independent receipt, next due, status.
+- RecoveryCase: evidence commitment, independent authority, verified scope,
+  affected mandates/epochs/actions, emergency suspension and revocation records,
+  last trusted policy, replacement sortition proof, compensating rollback
+  authorization, appeals and closure checkpoint.

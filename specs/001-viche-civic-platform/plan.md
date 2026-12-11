@@ -241,10 +241,13 @@ CI build signing. Verify through independently distributed trust roots and an
 external signer/verifier under separate administration. Use short-lived
 nonce-bound evidence with anti-replay and monotonic epoch/checkpoint constraints.
 Admission-time digest verification is baseline, not proof of execution after a
-root compromise. Research TPM measured boot/remote attestation and isolated
-workload identity/key release; require an explicitly approved assurance
-profile and fail closed where required evidence cannot be obtained. Never claim
-arbitrary runtime integrity solely from source signature or container hash.
+root compromise. Hardware/TPM attestation is not required and is removed from the baseline
+research scope by owner direction. Distribute compiled signed immutable builds;
+verify original manifest/signature and actual installed component digests by
+software, use separately administered verifier/signer and independent witnesses.
+Require approved evidence freshness and fail closed on failed/missing checks.
+Never claim arbitrary live runtime integrity solely from source signature,
+container hash or self-check on a fully privileged compromised host.
 
 Implement serial append transaction (single head lock or equivalent), canonical
 encoding, payload and entry hash recomputation, signatures, Merkle inclusion
@@ -261,12 +264,16 @@ that a valid external signature becomes cryptographically invalid just because
 a Viche deployment loses trust.
 
 ### Pilot governance decisions still requiring formal approval
-Legal body and signatories, threshold and succession, independent witness
-operators/quorum, key custody and recovery, trust profile/hardware and freshness,
-membership/territorial eligibility policy, funding disclosure and appeal body.
-Planning assumes threshold independent authorization (no single admin) and
-fail-closed authoritative actions. Numeric thresholds are research/test
-parameters, not enacted governance rules.
+Owner direction: default qualified approval fraction 3/4, configurable by
+board; threshold amendments require max(current, 3/4). Hardware attestation
+not required. Signed compiled distribution, daily/pre-meeting integrity checks
+and majority-compromise renewal are required. Still needing formal approval:
+eligible-voter denominator/quorum/snapshot, emergency verification authority
+and succession outside compromised board, independent witness quorum/key
+custody, precise check intervals/freshness, legal signatories, membership
+eligibility, appeal and funding rules. Development default denominator is all
+eligible board members at proposal freeze; report for/against/abstain/absent
+separately. These defaults are design choices, not a legal board decision.
 
 ### CI and measurement
 Use GitHub Actions for all tests. Baseline repository CI uses hosted Ubuntu.
@@ -280,3 +287,37 @@ environment, metrics, failure reason and retest in readiness log.
 Pilot target retained from existing plan: 25,000 MAU and 2,500 concurrent
 users; establish latency/error/resource budgets and test them before public
 pilot, scale profile not evidence of actual demand.
+
+### Protected governance, software self-check and recovery refinement
+T135–T140 are P1 dependencies, not a post-pilot phase. Complete T135 before
+T106/T109 final integration; T136 before T108/T112; T137 research then T138
+before T110/T112; T139 before T111/P3 release; T140 before P1 exit. P5 requires
+formal approval of emergency authority and check policy. Recovery exercise may
+use synthetic board and draw engine before full civic sortition integration;
+repeat with production-equivalent sortition at P3/P5.
+
+Proposed check schedule for measurement: superficial at startup, at least once
+per 24 h, immediately before a scheduled board meeting, and upon any detected
+critical change; full after update or security configuration change, on
+incident/auditor request and periodic interval to be chosen from benchmarks.
+Before a board decision, verify freshness and absence of intervening changes;
+full check required on mismatch or expired full-check policy. Check results
+include observed fingerprint, manifest/policy digest, mode, scope, timestamp,
+nonce, result, independent receipt and current checkpoint. In case of failure
+close authoritative issuance; allow only separately authorized recovery path.
+A full check includes all installed signed components, effective policy,
+schema/migration, authorization chain, key/mandate validity, journal and
+witness consistency. The program cannot by itself prove arbitrary live state
+against host root; external signer verifies procedure and independently
+retained continuity, not blindly trusts self-reported results.
+
+For confirmed majority compromise, suspend board authority, revoke the
+compromised board mandates and initiate whole-board replacement via pre-agreed
+independent emergency procedure and verifiable draw. Freeze eligibility and
+rules under the last trusted policy; independent recovery records document
+evidence, authority, scope, replacement, objections and any configuration/
+code rollback as a new signed forward event. Never revert journal head.
+Authorized rollback to a known good build is a new epoch, not replay of an
+old authorization. Preserve civic outputs and flag affected ones pending review;
+do not automatically erase or retroactively invalidate external legal signatures.
+See [governance-integrity-recovery.md](./contracts/governance-integrity-recovery.md).

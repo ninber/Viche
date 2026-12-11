@@ -25,10 +25,21 @@ Manual cross-artifact review: US8/9, FR-035–046, SC-014–018, tasks T099–13
 origin contract, data model, research and quickstart mapped; no local Spec Kit
 command was executed. Earlier planning tasks not individually verified; T099
 requires complete convergence audit and reconciliation. Governance amendment
-1.1.0 proposed, not ratified by legal board. Existing architecture keeps hash
+1.2.0 proposed, not ratified by legal board. Existing architecture keeps hash
 chain plus independent checkpoints; public blockchain anchoring optional
 research, not an enacted dependency. No guarantee against a fully compromised
 trust quorum or deletion before witnessing.
 Next action: integrate planning branch via reviewed PR, T099–101 baseline,
 then execute P1 trust tasks in dependency order. Update with task, commit,
 Actions URL, test/metric, failure, fix/retest, decision and next dependency.
+
+## Owner clarification 2026-12-11
+Protected approval default 3/4; threshold changes require max(current,3/4).
+Signed compiled distribution, no mandatory hardware attestation. Daily and
+pre-board-meeting checks; superficial/full modes and measured schedule.
+Confirmed majority compromise triggers mandate revocation, replacement draw,
+possible compensating rollback; no journal rewrite. Added FR-047–050,
+SC-019–021 and P1 T135–140; all unchecked. Conservative denominator (all eligible
+board), schedule details, independent emergency decision/appeal authority and
+residual privileged-host risk are explicit design proposals pending approval.
+No new application code or tests executed; planning branch only.

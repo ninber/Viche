@@ -86,3 +86,10 @@ No deployment is authoritative merely because it reports an upstream Git SHA.
 Changes to trusted repository, authority and root require signed governance
 authorization and public continuity. Distinguish proposed constitution amendments
 from ratified decisions. See software-origin contract and readiness gates.
+
+Protected decisions default to 3/4; threshold change requires max(current,3/4).
+No mandatory server hardware attestation. Verify original signed compiled
+distribution and run daily/pre-board-meeting software integrity checks.
+Confirmed majority compromise invokes pre-authorized independent recovery,
+mandate revocation and replacement sortition; rollback is a new journal event.
+T135–T140 are P1 blocking tasks; consult governance-integrity-recovery contract.

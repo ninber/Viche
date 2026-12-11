@@ -151,3 +151,12 @@ release, policy, epoch, evidence and key commitments. Independent witnesses
 validate consistency against their last accepted head. The verifier MUST
 separate external legal signatures from platform acceptance and report
 unverified or revoked state. See [software-origin-contract.md](./software-origin-contract.md).
+
+## Board decision, integrity check and recovery proof extension
+Proof-producing actions include protected board tally, threshold amendment,
+release/build verification, daily/pre-meeting integrity checks, failed checks,
+emergency suspension, revocation, replacement draw, compensating rollback and
+recovery closure. Each proof references prior policy, authority and checkpoint.
+Use [governance-integrity-recovery.md](./governance-integrity-recovery.md).
+Check proofs attest observed software evidence, not uninterrupted runtime
+integrity. Never accept board action based on expired or failed required check.

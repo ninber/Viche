@@ -209,7 +209,7 @@ without trusting the server that serves it.
 **Independent Test**: use a separately obtained verifier and trust bundle;
 validate a legitimate document and witnessed checkpoint, then reject a changed
 binary/configuration, unsigned release, unauthorized repository transition,
-replayed attestation, and conflicting checkpoint. A lawful independent fork
+replayed integrity-check evidence, and conflicting checkpoint. A lawful independent fork
 is labeled as a different node, not condemned as invalid software.
 
 **Acceptance Scenarios**:
@@ -229,6 +229,20 @@ is labeled as a different node, not condemned as invalid software.
 5. Given a key is compromised, then independently published revocation and
    recovery status distinguish affected proofs, historical evidence and
    new authorized epochs; original external legal signatures are unchanged.
+
+6. Given a signed official compiled release, a daily or pre-meeting integrity
+   check validates the original signature and deployed file hashes. A modified,
+   unsigned or unverified build cannot issue authoritative artifacts; a
+   byte-identical copy of the approved signed release may pass origin checks.
+7. Given a protected board decision, the signed tally includes the frozen
+   electorate, unique votes and applicable fraction (default 3/4). A proposed
+   threshold change must pass max(current threshold, 3/4), including attempts
+   to bypass by changing denominator, quorum or rule classification.
+8. Given independently confirmed compromise of the board majority, suspend
+   affected authority, revoke affected mandates (whole-board renewal when
+   majority compromised), begin independently replayable replacement sortition,
+   and review system changes for explicit compensating rollback. Preserve the
+   journal, old proofs and incident records; an allegation alone is insufficient.
 
 ### User Story 9 - Discover and Participate in Civic Polls (Priority: P1)
 As a member, I can create or join a lawful territorial civic question, see
@@ -379,9 +393,10 @@ stratified sample with correct denominators and one eligible response per poll.
 
 - **FR-035**: Bind authoritative artifact and journal commitments to stable node
   identity, verified release digest, policy digest, trust epoch and signing key.
-- **FR-036**: Verify signed source/release provenance, actual deployed component
-  digests and effective security/procedural configuration independently;
-  distinguish build provenance from runtime evidence.
+- **FR-036**: Verify original signed compiled distribution, source/release
+  provenance, deployed component digests and effective configuration using
+  software checks and independent corroboration; hardware attestation is not
+  required. Distinguish build integrity from assurance about live execution.
 - **FR-037**: Reject authoritative issuance for unauthorized, stale, revoked or
   unverifiable runtime/release/policy; expose explicit trust status and alert
   outside the affected node. Never rely on a self-reported Git SHA alone.
@@ -414,6 +429,30 @@ stratified sample with correct denominators and one eligible response per poll.
 - **FR-046**: An official pilot MUST complete an end-to-end local civic case
   from signal/poll to documented response, outcome and independently verified
   proof; release gates and evidence must be published.
+
+- **FR-047**: Protected board decisions use a policy-configurable approval
+  fraction, default 3/4; threshold amendments require max(current, 3/4) under
+  prior policy. Record frozen eligibility, distinct signed votes, denominator,
+  quorum, for/against/abstain/absent counts, policy digest and tally proof.
+  Reject simple-majority or procedural bypass. Denominator/quorum proposals
+  require formal ratification; conservative test default is all eligible board.
+- **FR-048**: Distribute signed compiled immutable builds, verify signatures
+  against independent authorized original manifests/keys and compare installed
+  bytes, not a self-reported SHA; unsigned locally built artifacts are untrusted
+  unless separately authorized. Identical official artifact bytes may reuse
+  the original valid signature; no new signature is produced by compilation.
+- **FR-049**: Implement superficial and full integrity-check modes, at least
+  daily and before scheduled board meetings, on startup/update and as policy
+  requires. Log signed check evidence and failures; prevent authoritative
+  decisions on missing/stale/failed required checks. Exact schedules, coverage
+  and freshness budgets determined through measured research.
+- **FR-050**: On independently verified majority compromise, use the
+  pre-authorized emergency procedure to revoke affected board mandates,
+  suspend compromised authority, initiate replacement sortition and review
+  affected system changes for compensating rollback. Never delete or rewrite
+  journal history; publish reason, scope, evidence, appeal and recovery proof.
+  Unverified allegations are not sufficient; if independent authorization is
+  unavailable, suspend rather than fabricate continuity.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -466,7 +505,9 @@ Additional entities: Node Identity, Authorized Source, Release Manifest,
 Build Provenance, Deployment Evidence, Policy Manifest, Trust Epoch,
 Governance Decision, Signing Authority, Witnessed Checkpoint, Trust Incident,
 Artifact Origin Proof, Poll Version, Eligible Response, Discovery Batch,
-Exposure Aggregate and Officeholder Credential. See [data-model.md](./data-model.md).
+Exposure Aggregate, Officeholder Credential, Governance Vote Snapshot,
+Protected Threshold Policy, Integrity Check Policy/Run and Recovery Case.
+See [data-model.md](./data-model.md).
 
 ## Success Criteria *(mandatory)*
 
@@ -516,6 +557,17 @@ Exposure Aggregate and Officeholder Credential. See [data-model.md](./data-model
   committed inputs and results expose the actual denominator.
 - **SC-018**: All P0–P5 readiness gates in the implementation plan pass with
   linked GitHub Actions evidence before public pilot admission.
+
+- **SC-019**: All boundary tests for 3/4, higher thresholds, duplicate votes,
+  abstentions/absence, denominator/quorum mutation and threshold amendment
+  bypass pass; signed tally replay yields the same decision.
+- **SC-020**: Daily and pre-meeting checks are enforced; signed distribution
+  substitution, invalid/revoked signatures, missed checks and altered policy
+  cause a visible failed/unverified state and no accepted authoritative issuance.
+- **SC-021**: A simulated verified majority-compromise incident leads to
+  revocation, independent replacement draw and authorized compensating rollback
+  without losing any previously witnessed history; false allegations cannot
+  trigger automatic dismissal.
 
 ## Assumptions
 
