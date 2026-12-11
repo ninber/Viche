@@ -61,3 +61,11 @@ Staged activation, critical registry examples, ballot separation, threshold,
 electorate, turnout and mixed outcomes require formal approval; no numeric
 community threshold adopted. No-confidence distinct from confirmed compromise.
 140 prior tasks retained; now 144 total. No source code/tests or ratification.
+
+## Owner clarification: mandate question wording (2026-12-11)
+Short board mandates make a personal trust question unsuitable. Replaced the
+candidate with a neutral mandate-disposition question (retain until scheduled
+expiry / early termination and new sortition / abstain), with equivalent
+Ukrainian wording in the critical review contract. No default selected answer,
+no inferred recall from unfamiliarity/abstention, no mandate extension.
+R-GOV-02 updated; 144 tasks, 52 FR, 23 SC unchanged. No tests or implementation.

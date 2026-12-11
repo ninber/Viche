@@ -336,8 +336,9 @@ Proposed default: stage critical changes without activation until review
 validly ratifies them. Do not lower rules through reclassification or apply
 new rules to their own approval. Record old/new digest and decision, freeze
 electorate and policy, publish neutral comparison and independently
-verifiable outcome. Use separate approval and confidence questions as a
-candidate, not enacted outcome rule. Inconclusive result retains prior
+verifiable outcome. Use separate change-approval and concrete mandate-disposition questions as a
+candidate, not enacted outcome rule. Do not measure personal trust in short-term
+board members; require an affirmative valid recall outcome. Inconclusive result retains prior
 rules and does not automatically dismiss board. Confirmed compromise
 procedure remains separate; no-confidence does not require evidence of
 compromise. Urgent suspension under prior emergency policy does not

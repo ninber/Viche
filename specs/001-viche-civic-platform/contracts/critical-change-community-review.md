@@ -46,7 +46,23 @@ rewrite history.
 ## Ballot and outcome options (not enacted)
 Owner specifies outcome may accept changes or revoke mandates and roll
 back. Research one combined question vs two independent questions:
-A: approve/reject exact change; B: retain/recall board mandates.
+A: approve/reject exact change; B: choose an explicit mandate disposition.
+Do not ask whether members personally trust the incumbent board: short
+rotating mandates may not allow personal trust to develop, and unfamiliarity
+or uncertainty is not an affirmative decision to revoke a mandate.
+Candidate authoritative Ukrainian wording (subject to neutral usability
+review and formal approval):
+A: «Чи підтримуєте ви запропоновану правлінням зміну правил Віче?»
+Options: «Підтримую»; «Не підтримую»; «Утримуюся».
+B: «Яке рішення слід ухвалити щодо мандатів чинного правління?»
+Options: «Зберегти мандати до завершення встановленого строку»;
+«Достроково припинити мандати та провести нове жеребкування»;
+«Утримуюся».
+Neither substantive answer is preselected. Display both choices with
+equal prominence and explain consequences neutrally. Recall requires
+an affirmative valid outcome under the previously ratified rule; a lack
+of expressed trust, abstention, absence or inconclusive vote is not
+automatically a recall. The choice to retain does not extend any mandate.
 Two-question candidate allows independent community judgment: reject
 change but retain board; approve change and retain board; reject change
 and recall board; approve change and recall board (activation timing

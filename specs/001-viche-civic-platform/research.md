@@ -326,3 +326,11 @@ reclassification, bundling, repeated votes, replay, outage and turnout
 attrition. No political campaigning, government election or targeting.
 See [critical-change-community-review.md](./contracts/critical-change-community-review.md).
 Use protected GitHub Actions synthetic tests; no production participant data.
+
+R-GOV-02 wording refinement: evaluate a concrete mandate-disposition question
+(retain until scheduled expiry vs early termination and new sortition vs
+abstain), not a personal trust rating. Short rotating mandates limit the
+opportunity to establish interpersonal trust. Test comprehension and neutral
+presentation, distinct abstention/nonparticipation and no preselected choice.
+The proposed Ukrainian wording is in the critical review contract. Ballot
+structure, recall threshold and mixed-outcome policy remain unratified.
